@@ -1634,6 +1634,11 @@ a.dock-item:hover, a.dock-item:focus-visible { border-color: var(--accent); }
 .case-hero-phone-3 { margin-left: -34px; transform: rotate(7deg) translateY(6px); z-index: 1; }
 .case-hero-phones-pair .case-hero-phone-1 { margin-right: -6px; }
 .case-hero-phones-pair .case-hero-phone-3 { margin-left: 6px; }
+.gc-jobs { margin: 1rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.5rem; color: var(--text-muted); line-height: 1.6; }
+.gc-jobs li::marker { color: var(--accent); font-weight: 600; }
+.flow-scroll { margin: 1.25rem 0; overflow-x: auto; border: 1px solid var(--divider); border-radius: 8px; background: #3f3f3f; -webkit-overflow-scrolling: touch; }
+.flow-scroll img { display: block; height: 300px; width: auto; max-width: none; }
+.flow-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .phone-strip-two { grid-template-columns: repeat(2, minmax(0, 15rem)); justify-content: start; }
 @media (max-width: 520px) { .phone-strip-two { grid-template-columns: repeat(2, 1fr); } }
 
@@ -2861,6 +2866,15 @@ body.game-active .footer-links a {
       <p class="project-note">2018 – 2024: design work, <a href="#/#design">see the case studies</a></p>
       <hr class="project-rule">
       <ul class="project-list">
+        <li><a class="project-row" href="#/ideas/gardencare" aria-label="GardenCare, flows and wireframes for a plant care app">
+          <span class="project-year">2023</span>
+          <img class="project-thumb" src="images/ideas/gardencare.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+          <div class="project-main">
+            <div class="project-head"><h4 class="project-title">GardenCare</h4><span class="project-arrow" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+            <p class="idea-card-meta">Flows and wireframes · 2023</p>
+            <p class="idea-card-body project-body">A plant care app, from identifying a plant to knowing when to water it. <strong>Six jobs, mapped into flows and wireframes.</strong></p>
+          </div>
+        </a></li>
         <li><a class="project-row" href="#/ideas/streambuddy" aria-label="StreamBuddy, a game discovery and live streaming app concept">
           <span class="project-year">2023</span>
           <img class="project-thumb" src="images/ideas/streambuddy.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
@@ -3001,6 +3015,73 @@ body.game-active .footer-links a {
       <section class="case-section" aria-labelledby="sb-note">
         <h2 id="sb-note" class="section-heading">A note</h2>
         <p class="body-text">This is a design exercise. Game names, artwork and logos shown in the screens belong to their respective owners and are used here only to make the concept realistic.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ══ GARDENCARE (exercise) ══════════════════════════ -->
+  <div id="page-gardencare" class="page" role="region" aria-label="GardenCare design exercise">
+    <div class="case-hero" style="background:linear-gradient(135deg,#CDE8D2,#8CCB9B)">
+      <div class="case-hero-phones">
+        <img class="case-hero-phone case-hero-phone-1" src="images/gardencare/room.png" alt="">
+        <img class="case-hero-phone case-hero-phone-2" src="images/gardencare/result.png" alt="">
+        <img class="case-hero-phone case-hero-phone-3" src="images/gardencare/light.png" alt="">
+      </div>
+    </div>
+    <div class="case-inner content">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="#/ideas">Side Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">GardenCare</span></nav>
+      <header class="case-header">
+        <p class="section-label" aria-hidden="true">Design exercise</p>
+        <h1 class="case-title">GardenCare</h1>
+        <p class="case-tagline">A plant care app, from identifying a plant to knowing when it needs water.</p>
+        <div class="case-meta-grid" role="list">
+          <div class="case-meta-item" role="listitem"><div class="case-meta-label">Type</div><div class="case-meta-value">Design exercise from 2023, not a shipped product</div></div>
+          <div class="case-meta-item" role="listitem"><div class="case-meta-label">Platform</div><div class="case-meta-value">iOS</div></div>
+          <div class="case-meta-item" role="listitem"><div class="case-meta-label">Focus</div><div class="case-meta-value">User flows and wireframes</div></div>
+          <div class="case-meta-item" role="listitem"><div class="case-meta-label">Tools</div><div class="case-meta-value">FigJam, Figma</div></div>
+        </div>
+      </header>
+
+      <section class="case-section" aria-labelledby="gc-idea">
+        <h2 id="gc-idea" class="section-heading">The idea</h2>
+        <p class="body-text">GardenCare helps you look after your plants: identify one from a photo, keep them organized by room, track how they grow, and be reminded when they need care, with expert help when something goes wrong. I took it from a list of needs to a set of flows and wireframes.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="gc-jobs">
+        <p class="section-label" aria-hidden="true">The needs</p>
+        <h2 id="gc-jobs" class="section-heading">Six things the app has to do</h2>
+        <ol class="gc-jobs">
+          <li>Identify a plant from a photo: its name, classification, characteristics and care tips.</li>
+          <li>Group plants by the room they live in.</li>
+          <li>Track how each plant grows: age, height, pot size and sun exposure.</li>
+          <li>Get told when it is time to water, fertilize or prune.</li>
+          <li>Learn about a plant by searching for its name.</li>
+          <li>Report a problem and get a diagnosis and a fix from expert gardeners.</li>
+        </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="gc-process">
+        <p class="section-label" aria-hidden="true">The process</p>
+        <h2 id="gc-process" class="section-heading">Study first, then draw</h2>
+        <p class="body-text">Before drawing anything I went through how an existing plant app handles the same moments, screen by screen, and mapped its flows in FigJam. That showed me which steps are essential and which are only there by habit. Then I mapped each need to a flow of my own and wireframed it.</p>
+        <p class="body-text">This is the flow for the first part, from the welcome screen to adding the first plant. Scroll sideways to follow it.</p>
+        <div class="flow-scroll" tabindex="0" role="group" aria-label="Flow from welcome screen to adding the first plant, scrolls horizontally">
+          <img src="images/gardencare/flow.png" alt="Wireframe flow with about thirty screens: welcome, onboarding questions, permissions, empty home, camera, plant result, rooms, watering questions and the home with a plant" width="5200" height="883" loading="lazy" decoding="async">
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="gc-wires">
+        <p class="section-label" aria-hidden="true">The wireframes</p>
+        <h2 id="gc-wires" class="section-heading">Identify it, place it, light it</h2>
+        <ol class="phone-strip">
+          <li><img src="images/gardencare/camera.png" alt="Wireframe of a camera view with corner guides and a label saying plant in the frame" loading="lazy" decoding="async"><span>Identify: frame the plant with the camera</span></li>
+          <li><img src="images/gardencare/result.png" alt="Wireframe of a plant result with name, class, main characteristics and care tips" loading="lazy" decoding="async"><span>The result: name, main traits and care tips, ready to add to a room</span></li>
+          <li><img src="images/gardencare/rooms.png" alt="Wireframe of the plants management screen listing rooms" loading="lazy" decoding="async"><span>Plants management: everything grouped by room</span></li>
+          <li><img src="images/gardencare/room.png" alt="Wireframe of a screen to choose a room from a list" loading="lazy" decoding="async"><span>Choose the room the plant lives in</span></li>
+          <li><img src="images/gardencare/light.png" alt="Wireframe of a screen asking how much light the room gets, with low, mid and high options and a light sensor button" loading="lazy" decoding="async"><span>How much light does it get? Pick a level, or use the phone</span></li>
+          <li><img src="images/gardencare/meter.png" alt="Wireframe of a light meter with a vertical scale from low to high" loading="lazy" decoding="async"><span>Light meter: point the phone at the light and read the level</span></li>
+        </ol>
+        <p class="body-text">These are wireframes, so they show structure and flow, not visual design.</p>
       </section>
     </div>
   </div>
@@ -3809,6 +3890,7 @@ const routes = {
   '/ideas/infostud': 'page-infostud',
   '/ideas/config-battle': 'page-config-battle',
   '/ideas/streambuddy': 'page-streambuddy',
+  '/ideas/gardencare': 'page-gardencare',
 };
 
 function getRoute() {
