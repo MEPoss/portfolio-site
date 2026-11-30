@@ -324,6 +324,8 @@ body.page-active .nav-links a {
   color: var(--text-muted);
 }
 
+.nav-links .nav-ext { width: 0.95em; height: 0.95em; vertical-align: -0.12em; margin-left: 0.1em; }
+
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
   color: var(--accent);
@@ -779,6 +781,12 @@ h2.page-title {
   background: repeating-linear-gradient(135deg, transparent 0 5px, var(--divider) 5px 6px);
 }
 .project-main { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.laurel { display: flex; width: fit-content; align-items: center; gap: 0.35rem; margin-top: 0.9rem; color: var(--text); }
+.laurel-br { width: 24px; height: 45px; flex: none; }
+.laurel-r { transform: scaleX(-1); }
+.laurel-txt { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.3; }
+.laurel-txt span { font-size: 0.7rem; color: var(--text-muted); }
+.laurel-txt b { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
 .project-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .project-title { font-size: 1.05rem; font-weight: 600; color: var(--text); margin: 0; }
 .project-arrow { display: inline-flex; color: var(--text-muted); margin-left: -0.2rem; transition: color 0.15s, transform 0.2s cubic-bezier(0.24, 1.34, 0.38, 1); }
@@ -1456,6 +1464,12 @@ a.dock-item:hover, a.dock-item:focus-visible { border-color: var(--accent); }
 @media (max-width: 640px) {
   .about-grid { grid-template-columns: 1fr; }
 }
+
+/* Bandcamp record: its own slim player opens under the controls; the Play button steps aside */
+.crate-embed { height: 0; overflow: hidden; border-radius: 10px; transition: height .35s ease, margin .35s ease; }
+.crate-embed iframe { display: block; border: 0; width: 100%; height: 42px; }
+.now-card.has-embed .crate-embed { height: 42px; margin-top: 1rem; }
+.now-card.has-embed .play-btn { visibility: hidden; }
 
 /* ── About: intro card with stickers, then listening + career side by side ── */
 .about-intro {
@@ -2607,6 +2621,7 @@ body.game-active .footer-links a {
       <li><a href="#/about" id="nav-about">About</a></li>
       <li><a href="#/#design" id="nav-work">Work</a></li>
       <li><a href="#/ideas" id="nav-ideas">Ideas</a></li>
+      <li><a href="/ugo-possenti-cv.pdf" id="nav-cv" target="_blank" rel="noopener">CV <svg class="lucide nav-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li>
     </ul>
     <div class="mode-switch" role="group" aria-label="Theme and view">
       <button class="mode-btn" type="button" data-mode="light" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
@@ -2809,6 +2824,7 @@ body.game-active .footer-links a {
             <div class="project-head"><h4 class="project-title">Lexi Vocabulary App</h4><span class="project-arrow" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
             <p class="idea-card-meta">iOS Game · 2014 · No longer active</p>
             <p class="idea-card-body project-body">Gamified micro-learning, from research to App Store release. <strong>Key learning: streaks and rewards need careful adaptation for education.</strong></p>
+            <div class="laurel" role="img" aria-label="Number 3 in paid word games on the Italian App Store, 2014"><svg class="laurel-br" viewBox="0 0 43 80" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M24.1227 3.59961C21.0798 6.37012 20.0212 11.1992 20.0212 11.1992C20.0212 11.1992 25.4704 10.1602 28.7204 7.19922C31.9743 4.23926 32.3219 0 32.3219 0C32.3219 0 27.1657 0.830078 24.1227 3.59961ZM18.318 13.7998C15.6696 14.8379 13.6188 19.1992 13.6188 19.1992C13.6188 19.1992 18.4938 19.2275 21.1188 18.2002C23.7477 17.1719 27.4196 13.7998 27.4196 13.7998C27.4196 13.7998 20.9704 12.7627 18.318 13.7998ZM7.22038 29.2002C7.22038 29.2002 3.96256 26.168 4.52116 21.4004C5.07975 16.6318 9.12272 13 9.12272 13C9.12272 13 10.568 16.4375 10.0212 21.0996C9.47428 25.7627 7.22038 29.2002 7.22038 29.2002ZM1.01725 35.1992C1.66959 38.252 5.81803 41.5 5.81803 41.5C5.81803 41.5 6.47038 36.1445 5.81803 33.0996C5.16569 30.0547 2.41959 25.5996 2.41959 25.5996C2.41959 25.5996 0.364907 32.1465 1.01725 35.1992ZM7.91959 53.5C7.91959 53.5 3.12272 51.6377 1.41959 48.6006C-0.28353 45.5625 0.0211573 39.4004 0.0211573 39.4004C0.0211573 39.4004 3.99772 42.2256 5.72038 45.2998C7.44303 48.374 7.91959 53.5 7.91959 53.5ZM17.9196 66.3994C18.943 69.0029 23.9196 71.999 23.9196 71.999C23.9196 71.999 23.7477 66.9639 22.6188 64.0996C21.4899 61.2344 18.5173 58.2998 18.5173 58.2998C18.5173 58.2998 16.8923 63.7969 17.9196 66.3994ZM13.8219 64.3008C13.8219 64.3008 12.3219 60.5078 9.52116 57.9004C6.72038 55.293 2.22038 53.5 2.22038 53.5C2.22038 53.5 1.98991 58.4854 5.11881 61.4004C8.25163 64.3145 13.8219 64.3008 13.8219 64.3008ZM17.3219 12C15.568 15.75 12.1227 18.2998 12.1227 18.2998C12.1227 18.2998 11.5016 12.4102 12.7204 9.7998C13.943 7.18945 20.0212 2.7998 20.0212 2.7998C20.0212 2.7998 19.0758 8.25 17.3219 12ZM8.72038 29.9004C8.72038 29.9004 8.361 25.7432 11.1188 23.4004C13.8766 21.0576 19.318 20.9004 19.318 20.9004C19.318 20.9004 17.8883 24.6191 15.318 26.8008C12.7516 28.9814 8.72038 29.9004 8.72038 29.9004ZM8.22038 34C5.97038 37.4922 7.22038 41.5 7.22038 41.5C7.22038 41.5 10.6579 40.3027 12.7204 37.0996C14.7829 33.8965 14.8219 29.7002 14.8219 29.7002C14.8219 29.7002 10.4704 30.5068 8.22038 34ZM9.31803 53C9.31803 53 7.07584 48.8975 8.31803 44.7998C9.56022 40.7012 13.318 39.7998 13.318 39.7998C13.318 39.7998 14.5837 42.7285 13.318 46.8994C12.0563 51.0713 9.31803 53 9.31803 53ZM11.2165 56.3008C11.3571 59.6416 15.0173 63.7002 15.0173 63.7002C15.0173 63.7002 17.0602 59.9443 16.9196 56.5498C16.7751 53.1562 14.4196 49.4004 14.4196 49.4004C14.4196 49.4004 11.0798 52.959 11.2165 56.3008ZM22.9196 72.7998C22.9196 72.7998 19.2165 69.2041 16.1188 67.7998C13.0212 66.3965 7.91959 66 7.91959 66C7.91959 66 9.66178 70.5684 12.818 72C15.9743 73.4307 22.9196 72.7998 22.9196 72.7998ZM24.7751 73.3984C24.6618 73.5898 24.7282 73.834 24.9196 73.9453C27.736 75.5791 30.2985 76.7256 32.611 77.3848C34.9196 78.042 37.9157 78.4795 41.5954 78.6992C41.818 78.7119 42.0055 78.5439 42.0212 78.3232C42.0329 78.1025 41.8649 77.9131 41.6462 77.9004C38.0173 77.6846 35.0758 77.2549 32.8298 76.6152C30.5876 75.9756 28.0837 74.8555 25.3219 73.2529C25.1305 73.1426 24.8844 73.207 24.7751 73.3984Z"/></svg><div class="laurel-txt"><span>App Store · Italy</span><b>#3 Paid Word Games</b><span>2014</span></div><svg class="laurel-br laurel-r" viewBox="0 0 43 80" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M24.1227 3.59961C21.0798 6.37012 20.0212 11.1992 20.0212 11.1992C20.0212 11.1992 25.4704 10.1602 28.7204 7.19922C31.9743 4.23926 32.3219 0 32.3219 0C32.3219 0 27.1657 0.830078 24.1227 3.59961ZM18.318 13.7998C15.6696 14.8379 13.6188 19.1992 13.6188 19.1992C13.6188 19.1992 18.4938 19.2275 21.1188 18.2002C23.7477 17.1719 27.4196 13.7998 27.4196 13.7998C27.4196 13.7998 20.9704 12.7627 18.318 13.7998ZM7.22038 29.2002C7.22038 29.2002 3.96256 26.168 4.52116 21.4004C5.07975 16.6318 9.12272 13 9.12272 13C9.12272 13 10.568 16.4375 10.0212 21.0996C9.47428 25.7627 7.22038 29.2002 7.22038 29.2002ZM1.01725 35.1992C1.66959 38.252 5.81803 41.5 5.81803 41.5C5.81803 41.5 6.47038 36.1445 5.81803 33.0996C5.16569 30.0547 2.41959 25.5996 2.41959 25.5996C2.41959 25.5996 0.364907 32.1465 1.01725 35.1992ZM7.91959 53.5C7.91959 53.5 3.12272 51.6377 1.41959 48.6006C-0.28353 45.5625 0.0211573 39.4004 0.0211573 39.4004C0.0211573 39.4004 3.99772 42.2256 5.72038 45.2998C7.44303 48.374 7.91959 53.5 7.91959 53.5ZM17.9196 66.3994C18.943 69.0029 23.9196 71.999 23.9196 71.999C23.9196 71.999 23.7477 66.9639 22.6188 64.0996C21.4899 61.2344 18.5173 58.2998 18.5173 58.2998C18.5173 58.2998 16.8923 63.7969 17.9196 66.3994ZM13.8219 64.3008C13.8219 64.3008 12.3219 60.5078 9.52116 57.9004C6.72038 55.293 2.22038 53.5 2.22038 53.5C2.22038 53.5 1.98991 58.4854 5.11881 61.4004C8.25163 64.3145 13.8219 64.3008 13.8219 64.3008ZM17.3219 12C15.568 15.75 12.1227 18.2998 12.1227 18.2998C12.1227 18.2998 11.5016 12.4102 12.7204 9.7998C13.943 7.18945 20.0212 2.7998 20.0212 2.7998C20.0212 2.7998 19.0758 8.25 17.3219 12ZM8.72038 29.9004C8.72038 29.9004 8.361 25.7432 11.1188 23.4004C13.8766 21.0576 19.318 20.9004 19.318 20.9004C19.318 20.9004 17.8883 24.6191 15.318 26.8008C12.7516 28.9814 8.72038 29.9004 8.72038 29.9004ZM8.22038 34C5.97038 37.4922 7.22038 41.5 7.22038 41.5C7.22038 41.5 10.6579 40.3027 12.7204 37.0996C14.7829 33.8965 14.8219 29.7002 14.8219 29.7002C14.8219 29.7002 10.4704 30.5068 8.22038 34ZM9.31803 53C9.31803 53 7.07584 48.8975 8.31803 44.7998C9.56022 40.7012 13.318 39.7998 13.318 39.7998C13.318 39.7998 14.5837 42.7285 13.318 46.8994C12.0563 51.0713 9.31803 53 9.31803 53ZM11.2165 56.3008C11.3571 59.6416 15.0173 63.7002 15.0173 63.7002C15.0173 63.7002 17.0602 59.9443 16.9196 56.5498C16.7751 53.1562 14.4196 49.4004 14.4196 49.4004C14.4196 49.4004 11.0798 52.959 11.2165 56.3008ZM22.9196 72.7998C22.9196 72.7998 19.2165 69.2041 16.1188 67.7998C13.0212 66.3965 7.91959 66 7.91959 66C7.91959 66 9.66178 70.5684 12.818 72C15.9743 73.4307 22.9196 72.7998 22.9196 72.7998ZM24.7751 73.3984C24.6618 73.5898 24.7282 73.834 24.9196 73.9453C27.736 75.5791 30.2985 76.7256 32.611 77.3848C34.9196 78.042 37.9157 78.4795 41.5954 78.6992C41.818 78.7119 42.0055 78.5439 42.0212 78.3232C42.0329 78.1025 41.8649 77.9131 41.6462 77.9004C38.0173 77.6846 35.0758 77.2549 32.8298 76.6152C30.5876 75.9756 28.0837 74.8555 25.3219 73.2529C25.1305 73.1426 24.8844 73.207 24.7751 73.3984Z"/></svg></div>
           </div>
         </a></li>
       </ul>
@@ -2895,6 +2911,7 @@ body.game-active .footer-links a {
           <button class="play-btn" type="button" aria-pressed="false"><svg class="play-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="pause-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span class="play-label">Play</span></button>
           <button class="crate-nav crate-next" type="button" aria-label="Next record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
+        <div class="crate-embed"></div>
         <button class="crate-lucky" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg><span>I'm feeling lucky</span></button>
       </div>
         <div class="about-card exp-card">
@@ -2973,6 +2990,11 @@ body.game-active .footer-links a {
         <a class="idea-card idea-card-link" href="https://noclip.website/" target="_blank" rel="noopener noreferrer" aria-label="Noclip dot website, opens in a new tab">
           <h4 class="idea-card-title">noclip.website</h4>
           <p class="idea-card-body">A site where you can explore the 3D environments of some of the most beautiful games ever made, right in your browser.</p>
+          <span class="idea-card-cta">Visit site <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </a>
+        <a class="idea-card idea-card-link" href="https://aresluna.org/ui-style-guides/" target="_blank" rel="noopener noreferrer" aria-label="UI style guides, opens in a new tab">
+          <h4 class="idea-card-title">UI style guides</h4>
+          <p class="idea-card-body">Marcin Wichary's archive of 86 preserved UI style guides, from the Amiga and early Mac to Windows, Android and beyond.</p>
           <span class="idea-card-cta">Visit site <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </a>
       </div>
@@ -5171,17 +5193,18 @@ const READING_LIST = [
     { track: 'Into You', artist: 'The Cinematic Orchestra', album: 'Ma Fleur', cover: 'images/music/into-you.jpg', q: 'Into You The Cinematic Orchestra', albumRe: /Ma Fleur/i },
     { track: 'Philadelphia', artist: 'Peter Gabriel', album: 'Scratch My Back', cover: 'images/music/philadelphia.jpg', q: 'Philadelphia Peter Gabriel', albumRe: /^Scratch My Back$/i },
     { track: 'Pulaski at Night', artist: 'Andrew Bird', album: 'I Want to See Pulaski at Night', cover: 'images/music/pulaski.jpg', q: 'Pulaski at Night Andrew Bird', albumRe: /Pulaski/i },
-    { track: 'Brother', artist: 'Matt Corby', album: 'Into the Flame', cover: 'images/music/brother.jpg', q: 'Brother Matt Corby', match: 'Brother (Live From Sydney ABC NYE 2025)', albumRe: /Sydney/i },
+    { track: 'Brother', artist: 'Matt Corby', album: 'Into the Flame', cover: 'images/music/brother.jpg', q: 'Brother Matt Corby', albumRe: /Into the Flame/i, id: 567440074, trackHref: 'https://music.apple.com/us/song/brother/567440074' },
     { track: 'The Cave', artist: 'Mumford & Sons', album: 'Sigh No More', cover: 'images/music/the-cave.jpg', q: 'The Cave Mumford & Sons', albumRe: /^Sigh No More$/i },
     { track: 'Norwegian Wood (This Bird Has Flown)', artist: 'The Beatles', album: 'Rubber Soul', cover: 'images/music/norwegian-wood.jpg', q: 'Norwegian Wood Beatles', albumRe: /^Rubber Soul$/i },
     { track: 'World Spins Madly On', artist: 'The Weepies', album: 'Say I Am You', cover: 'images/music/world-spins.jpg', q: 'The World Spins Madly On The Weepies', albumRe: /Say I Am You/i },
+    { track: 'Kyoto Good Luck', artist: 'CrystalFissure', cover: 'images/music/kyoto-good-luck.jpg', trackHref: 'https://crystalfissure.bandcamp.com/album/kyoto-good-luck', artistHref: 'https://crystalfissure.bandcamp.com/', embed: 759376840 },
     { track: 'New Slang', artist: 'The Shins', album: 'Oh, Inverted World', cover: 'images/music/new-slang.jpg', q: 'New Slang The Shins', albumRe: /^Oh, Inverted World$/i }
   ];
   function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function link(href, txt) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + '</a>'; }
   RECORDS.forEach(function (r) {
     r.text = 'Currently listening to ' + link(r.trackHref || APPLE + encodeURIComponent(r.artist + ' ' + r.track), r.track) +
-      ' by ' + link(APPLE + encodeURIComponent(r.artist), r.artist) +
+      ' by ' + link(r.artistHref || APPLE + encodeURIComponent(r.artist), r.artist) +
       (r.album ? ' from the album ' + link(APPLE + encodeURIComponent(r.artist + ' ' + r.album), r.album) : '') + '.';
   });
   var items = RECORDS.map(function (r, i) {
@@ -5195,6 +5218,7 @@ const READING_LIST = [
   });
   var order = items.map(function (_, i) { return i; });
   var previews = [], loading = [], audios = [];
+  var embedBox = card.querySelector('.crate-embed');
   function playing() { return card.hasAttribute('data-playing'); }
   function setPlaying(v) {
     if (v) card.setAttribute('data-playing', ''); else card.removeAttribute('data-playing');
@@ -5209,17 +5233,22 @@ const READING_LIST = [
       if (d === 0) it.setAttribute('data-front', ''); else it.removeAttribute('data-front');
       if (d >= VISIBLE) { it.setAttribute('data-hidden', ''); it.tabIndex = -1; } else { it.removeAttribute('data-hidden'); it.tabIndex = 0; }
     });
-    text.innerHTML = RECORDS[order[0]].text;
+    var cur = RECORDS[order[0]];
+    text.innerHTML = cur.text;
+    card.classList.toggle('has-embed', !!cur.embed);
+    if (cur.embed) {
+      if (!embedBox.firstChild) embedBox.innerHTML = '<iframe title="Kyoto Good Luck by CrystalFissure, Bandcamp player" src="https://bandcamp.com/EmbeddedPlayer/album=' + cur.embed + '/size=small/bgcol=1c1c1c/linkcol=73C191/artwork=none/transparent=true/" width="100%" height="42" loading="lazy" seamless></iframe>';
+    } else if (embedBox.firstChild) embedBox.innerHTML = '';   /* leaving the record also stops its player */
   }
   function lookup(i) {
     if (previews[i] || loading[i]) return Promise.resolve(previews[i] || null);
     loading[i] = true;
     var rec = RECORDS[i], name = rec.match || rec.track;
-    return fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(rec.q) + '&entity=song&limit=15')
+    return fetch(rec.id ? 'https://itunes.apple.com/lookup?id=' + rec.id : 'https://itunes.apple.com/search?term=' + encodeURIComponent(rec.q) + '&entity=song&limit=15')
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var res = d.results || [];
-        var hit = res.filter(function (x) { return x.trackName === name && rec.albumRe.test(x.collectionName || ''); })[0]
+        var hit = rec.id && res[0] || res.filter(function (x) { return x.trackName === name && rec.albumRe.test(x.collectionName || ''); })[0]
                || res.filter(function (x) { return x.trackName === name; })[0];
         previews[i] = hit && hit.previewUrl || null;
         return previews[i];
@@ -5230,6 +5259,7 @@ const READING_LIST = [
   function toggle() {
     if (timer) return;
     var i = order[0];
+    if (RECORDS[i].embed) return;   /* Bandcamp records play from their own embedded player */
     if (playing()) { stop(); return; }
     btn.disabled = true; label.textContent = 'Loading…';
     lookup(i).then(function (u) {
@@ -5251,7 +5281,7 @@ const READING_LIST = [
   var calmTimer = null;
   function go(next) {
     stop();
-    lookup(next[0]);   /* fetch the preview while the sleeves move, so it can start the moment the record is in front */
+    if (!RECORDS[next[0]].embed) lookup(next[0]);   /* fetch the preview while the sleeves move, so it can start the moment the record is in front */
     if (calm) { order = next; render(); toggle(); return; }
     pending = next;
     card.classList.add('is-switching');
