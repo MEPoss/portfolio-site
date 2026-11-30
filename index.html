@@ -1632,6 +1632,11 @@ a.dock-item:hover, a.dock-item:focus-visible { border-color: var(--accent); }
 .case-hero-phone-1 { margin-right: -34px; transform: rotate(-7deg) translateY(6px); z-index: 1; }
 .case-hero-phone-2 { z-index: 2; }
 .case-hero-phone-3 { margin-left: -34px; transform: rotate(7deg) translateY(6px); z-index: 1; }
+.case-hero-phones-pair .case-hero-phone-1 { margin-right: -6px; }
+.case-hero-phones-pair .case-hero-phone-3 { margin-left: 6px; }
+.phone-strip-two { grid-template-columns: repeat(2, minmax(0, 15rem)); justify-content: start; }
+@media (max-width: 520px) { .phone-strip-two { grid-template-columns: repeat(2, 1fr); } }
+
 
 /* A single mockup/screenshot centered over the hero background */
 .case-hero-single {
@@ -2856,6 +2861,15 @@ body.game-active .footer-links a {
       <p class="project-note">2018 – 2024: design work, <a href="#/#design">see the case studies</a></p>
       <hr class="project-rule">
       <ul class="project-list">
+        <li><a class="project-row" href="#/ideas/streambuddy" aria-label="StreamBuddy, a game discovery and live streaming app concept">
+          <span class="project-year">2023</span>
+          <img class="project-thumb" src="images/ideas/streambuddy.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
+          <div class="project-main">
+            <div class="project-head"><h4 class="project-title">StreamBuddy</h4><span class="project-arrow" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+            <p class="idea-card-meta">iOS app concept · 2023</p>
+            <p class="idea-card-body project-body">Find out what games are trending, then jump straight into a live stream. <strong>Two screens, one path from browsing to watching.</strong></p>
+          </div>
+        </a></li>
         <li><a class="project-row" href="#/ideas/config-battle" aria-label="Koffeeg, a team prototype for ConfigBattle 2024">
           <span class="project-year">2024</span>
           <img class="project-thumb" src="images/ideas/config-battle.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async">
@@ -2933,6 +2947,60 @@ body.game-active .footer-links a {
       <section class="case-section" aria-labelledby="cb-glory">
         <h2 id="cb-glory" class="section-heading">The glory</h2>
         <p class="body-text">We won, which at ConfigBattle pays out in glory only. No trophy to put on a shelf, just a great time in San Francisco with the team.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ══ STREAMBUDDY (concept) ═════════════════════════ -->
+  <div id="page-streambuddy" class="page" role="region" aria-label="StreamBuddy concept">
+    <div class="case-hero" style="background:linear-gradient(135deg,#FF7A45,#B8135B)">
+      <div class="case-hero-phones case-hero-phones-pair">
+        <img class="case-hero-phone case-hero-phone-1" src="images/streambuddy/discover.png" alt="">
+        <img class="case-hero-phone case-hero-phone-3" src="images/streambuddy/game.png" alt="">
+      </div>
+    </div>
+    <div class="case-inner content">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="#/ideas">Side Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">StreamBuddy</span></nav>
+      <header class="case-header">
+        <p class="section-label" aria-hidden="true">Concept</p>
+        <h1 class="case-title">StreamBuddy</h1>
+        <p class="case-tagline">A mobile app concept to find out which games are trending and watch the people streaming them, live.</p>
+        <div class="case-meta-grid" role="list">
+          <div class="case-meta-item" role="listitem"><div class="case-meta-label">Type</div><div class="case-meta-value">App concept from 2023, not a shipped product</div></div>
+          <div class="case-meta-item" role="listitem"><div class="case-meta-label">Platform</div><div class="case-meta-value">iOS</div></div>
+          <div class="case-meta-item" role="listitem"><div class="case-meta-label">Focus</div><div class="case-meta-value">Discovery and game detail</div></div>
+          <div class="case-meta-item" role="listitem"><div class="case-meta-label">Tools</div><div class="case-meta-value">Figma</div></div>
+        </div>
+      </header>
+
+      <section class="case-section" aria-labelledby="sb-idea">
+        <h2 id="sb-idea" class="section-heading">The idea</h2>
+        <p class="body-text">Looking for a game and looking for someone playing it are usually two separate trips. StreamBuddy puts them on one path: see what is trending, open a game, and jump into a live stream from the same screen.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="sb-process">
+        <p class="section-label" aria-hidden="true">The process</p>
+        <h2 id="sb-process" class="section-heading">How it got there</h2>
+        <p class="body-text">I started with plain wireframes to settle the structure: what goes on the home, what goes on a game page, and in which order. Only then did I add images, color and type, and tried a few directions before landing on the final look.</p>
+        <ol class="phone-strip">
+          <li><img src="images/streambuddy/wf-discover.png" alt="Wireframe of the Discover screen with gray placeholders for the game covers" loading="lazy" decoding="async"><span>1. Wireframe: the structure of the home</span></li>
+          <li><img src="images/streambuddy/wf-game.png" alt="Wireframe of the game detail screen with placeholders for streams and players" loading="lazy" decoding="async"><span>2. Wireframe: the game page</span></li>
+          <li><img src="images/streambuddy/v2-discover.png" alt="An early visual direction of the Discover screen with real covers and a gradient header" loading="lazy" decoding="async"><span>3. Visual direction: real covers, a gradient header</span></li>
+        </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="sb-screens">
+        <p class="section-label" aria-hidden="true">The result</p>
+        <h2 id="sb-screens" class="section-heading">From browsing to watching</h2>
+        <ol class="phone-strip phone-strip-two">
+          <li><img src="images/streambuddy/discover.png" alt="Discover screen with a search bar, trending games live and a ranked list of top games" loading="lazy" decoding="async"><span>Discover: what is trending and what is most played, with search always in reach</span></li>
+          <li><img src="images/streambuddy/game.png" alt="Game detail screen with a banner, follow button, tags, live streams and top rated players" loading="lazy" decoding="async"><span>Game detail: follow the game, see who is streaming it right now and the top rated players</span></li>
+        </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="sb-note">
+        <h2 id="sb-note" class="section-heading">A note</h2>
+        <p class="body-text">This is a design exercise. Game names, artwork and logos shown in the screens belong to their respective owners and are used here only to make the concept realistic.</p>
       </section>
     </div>
   </div>
@@ -3740,6 +3808,7 @@ const routes = {
   '/ideas/lexi': 'page-lexi',
   '/ideas/infostud': 'page-infostud',
   '/ideas/config-battle': 'page-config-battle',
+  '/ideas/streambuddy': 'page-streambuddy',
 };
 
 function getRoute() {
