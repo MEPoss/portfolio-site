@@ -530,10 +530,10 @@ h1.home-title {
   fill: none; stroke: currentColor; stroke-width: 14.8883px; stroke-linecap: round; stroke-linejoin: round; overflow: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* both strokes are drawn at the same speed (about 1100 units per second): durations follow the stroke lengths, 413 and 2019 */
-  .hs { stroke-dasharray: 1 1; animation: helloDraw 0.37s linear 0.15s backwards; }
-  .hs2 { animation-duration: 1.83s; animation-delay: 0.52s; }
-  .hello-rest { clip-path: inset(-10% 100% -10% 0); animation: helloRest 0.6s steps(10, end) 2.45s forwards; }
+  /* both strokes are drawn at the same speed (about 1400 units per second): durations follow the stroke lengths, 413 and 2019 */
+  .hs { stroke-dasharray: 1 1; animation: helloDraw 0.29s linear 0.12s backwards; }
+  .hs2 { animation-duration: 1.41s; animation-delay: 0.41s; }
+  .hello-rest { clip-path: inset(-10% 100% -10% 0); animation: helloRest 0.5s steps(10, end) 1.95s forwards; }
   /* titles ease in as they scroll into view */
   html.js :is(.page-title, .case-title, .section-heading, .subsection-heading, .about-section-title, .ideas-section-title, .section-eyebrow, .section-label) {
     opacity: 0; transform: translateY(14px);
@@ -1036,6 +1036,22 @@ svg.lucide {
   .readings-grid { grid-template-columns: 1fr; }
 }
 
+/* the employer's logo, set inline with the text */
+.inline-logo { display: inline-block; width: 1.2em; height: 1.2em; margin-left: 0.32em; vertical-align: -0.26em; border-radius: 0.3em; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); }
+
+/* ── Home: closing call to action ─────────────────────── */
+.home-cta { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--divider); }
+.cta-title { font-family: 'Geist Pixel', 'DM Sans', sans-serif; font-weight: normal; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; color: var(--text); margin: 0 0 0.75rem; text-wrap: balance; }
+.cta-sub { max-width: 34rem; margin: 0 0 1.5rem; font-size: 0.98rem; line-height: 1.7; color: var(--text-muted); }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.7rem 1.3rem; border-radius: 8px; border: 1px solid var(--divider);
+  color: var(--text); background: var(--surface); font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+.cta-btn:hover, .cta-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+.cta-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text, #0C2E1D); }
+.cta-primary:hover, .cta-primary:focus-visible { color: var(--accent-text, #0C2E1D); filter: brightness(1.06); }
+
 /* ── ABOUT PAGE ──────────────────────────────────────── */
 .about-grid {
   display: grid;
@@ -1451,12 +1467,29 @@ a.dock-item:hover, a.dock-item:focus-visible { border-color: var(--accent); }
 .about-intro .about-bio { position: relative; z-index: 1; }
 .about-intro .about-bio p { font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem; }
 .about-intro .about-bio strong { color: var(--text); font-weight: 500; }
-.about-stickers { position: absolute; top: 0; right: 0; bottom: 0; width: 38%; pointer-events: none; }
-.sticker { position: absolute; display: block; height: auto; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18)); }
-.st-tree { width: 62%; right: -8%; top: -7%; transform: rotate(-12deg); }
-.st-arrow { width: 24%; left: 14%; top: 50%; transform: rotate(-8deg); }
-.st-ball { width: 28%; left: 8%; top: 8%; transform: rotate(10deg); }
-.st-eye { width: 46%; right: -8%; top: 60%; transform: rotate(-6deg); }
+.about-stickers { position: absolute; top: 0; right: 0; bottom: 0; width: 38%; z-index: 2; pointer-events: none; }
+/* stickers can be picked up and moved around the card: they lift while held and settle back with a little bounce */
+.sticker {
+  --rot: 0deg; --dx: 0px; --dy: 0px; --s: 1;
+  position: absolute; display: block; height: auto; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(var(--s));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+.sticker.is-dragging { --s: 1.1; cursor: grabbing; transition: filter 0.2s ease; filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.26)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18)); }
+.st-tree { width: 62%; right: -8%; top: -7%; --rot: -12deg; }
+.st-arrow { width: 24%; left: 14%; top: 50%; --rot: -8deg; }
+.st-ball { width: 28%; left: 8%; top: 8%; --rot: 10deg; }
+.st-eye { width: 46%; right: -8%; top: 60%; --rot: -6deg; }
+/* a soft dotted pattern in the card, strongest on the right and fading out toward the left */
+.about-intro::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text) 24%, transparent) 1.1px, transparent 1.5px);
+  background-size: 14px 14px; background-position: 7px 7px;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 100%); mask-image: linear-gradient(to left, #000 0%, transparent 100%);
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) { .sticker { transition: filter 0.2s; } }
 .about-row { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 1.5rem; margin-bottom: 3.5rem; align-items: start; }
 .about-row .now-card { max-width: none; margin: 0; padding: 1.25rem 1.25rem 1.5rem; display: flex; flex-direction: column; height: var(--row-h, auto); }
 /* both cards are as tall as the closed career card; opening it makes only that card grow */
@@ -2616,7 +2649,7 @@ body.game-active .footer-links a {
       <div class="home-bio">
         <p>I'm a Product Designer based in Italy 🇮🇹, passionate about turning complexity into clarity.</p>
         <p>I design digital experiences that bridge product, <span class="text-italic">business</span>, and <span class="text-mono">technology</span>. From empowering users through thoughtful workflows to creating playful, engaging interfaces inspired by <span class="text-strike">games</span> and space (when possible).</p>
-        <p>Currently at <strong class="text-accent">Treedom 🌳</strong>, making satellite data readable for people and sustainability measurable for businesses. Previously built open-source app for 120,000 students and co-designed educational platforms that teachers actually enjoy using.</p>
+        <p>Currently at <strong class="text-accent">Treedom</strong><img class="inline-logo" src="images/companies/treedom.svg" alt="" width="40" height="40"> making satellite data readable for people and sustainability measurable for businesses. Previously built open-source app for 120,000 students and co-designed educational platforms that teachers actually enjoy using.</p>
         <p>When I'm not designing, you'll find me exploring comics, video games, or dreaming about the stars.</p>
       </div>
 
@@ -2668,6 +2701,16 @@ body.game-active .footer-links a {
               <span class="tag">Component Libraries</span>
             </div>
           </a>
+        </div>
+      </div>
+
+      <div class="home-section-gap home-cta" id="contact">
+        <p class="section-eyebrow">Get in touch</p>
+        <h2 class="cta-title">Working on something that needs clarity?</h2>
+        <p class="cta-sub">For a project, a role or just to say hello, the quickest way to reach me is an email.</p>
+        <div class="cta-actions">
+          <a class="cta-btn cta-primary" href="#" data-u="ugo.possenti" data-d="gmail.com" rel="nofollow">Email me</a>
+          <a class="cta-btn" href="https://www.linkedin.com/in/ugo-possenti/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
 
@@ -2831,7 +2874,7 @@ body.game-active .footer-links a {
         <div class="about-bio">
           <p>Hey there, I'm <strong>Ugo</strong> — a Product Designer based in <strong>Italy</strong> 🇮🇹, passionate about turning complexity into clarity.</p>
           <p>I design digital experiences that bridge product, business, and technology. From empowering users through thoughtful workflows to creating playful, engaging interfaces inspired by games and space.</p>
-          <p>I'm currently a <strong>Product Designer at Treedom</strong> 🌳, making satellite data readable for people and sustainability measurable for businesses.</p>
+          <p>I'm currently a <strong>Product Designer at Treedom</strong><img class="inline-logo" src="images/companies/treedom.svg" alt="" width="40" height="40"> making satellite data readable for people and sustainability measurable for businesses.</p>
         </div>
         <div class="about-stickers" aria-hidden="true">
           <img class="sticker st-tree" src="images/stickers/treedom.png" alt="" width="392" height="299">
@@ -2902,19 +2945,19 @@ body.game-active .footer-links a {
               <div class="dock-cards"></div>
             </div>
             <div class="dock" role="toolbar" aria-label="Tools I use">
-            <button class="dock-btn" type="button" data-i="0" aria-pressed="false" aria-label="Raycast"><img class="dock-icon" src="images/tools/raycast.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="1" aria-pressed="false" aria-label="Figma"><img class="dock-icon" src="images/tools/figma.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="2" aria-pressed="false" aria-label="Claude"><img class="dock-icon" src="images/tools/claude.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="3" aria-pressed="false" aria-label="Vercel"><img class="dock-icon" src="images/tools/vercel.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="4" aria-pressed="false" aria-label="brOS"><img class="dock-icon" src="images/tools/bros.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="5" aria-pressed="false" aria-label="Warp"><img class="dock-icon" src="images/tools/warp.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="6" aria-pressed="false" aria-label="Paper"><img class="dock-icon" src="images/tools/paper.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="7" aria-pressed="false" aria-label="BatFi"><img class="dock-icon" src="images/tools/batfi.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="8" aria-pressed="false" aria-label="Thaw"><img class="dock-icon" src="images/tools/thaw.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="9" aria-pressed="false" aria-label="Vorssaint"><img class="dock-icon" src="images/tools/vorssaint.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="10" aria-pressed="false" aria-label="Expensa"><img class="dock-icon" src="images/tools/expensa.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="11" aria-pressed="false" aria-label="Immich"><img class="dock-icon" src="images/tools/immich.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
-            <button class="dock-btn" type="button" data-i="12" aria-pressed="false" aria-label="Ivory"><img class="dock-icon" src="images/tools/ivory.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="0" aria-pressed="false" aria-label="Raycast" title="Raycast"><img class="dock-icon" src="images/tools/raycast.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="1" aria-pressed="false" aria-label="Figma" title="Figma"><img class="dock-icon" src="images/tools/figma.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="2" aria-pressed="false" aria-label="Claude" title="Claude"><img class="dock-icon" src="images/tools/claude.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="3" aria-pressed="false" aria-label="Vercel" title="Vercel"><img class="dock-icon" src="images/tools/vercel.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="4" aria-pressed="false" aria-label="brOS" title="brOS"><img class="dock-icon" src="images/tools/bros.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="5" aria-pressed="false" aria-label="Warp" title="Warp"><img class="dock-icon" src="images/tools/warp.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="6" aria-pressed="false" aria-label="Paper" title="Paper"><img class="dock-icon" src="images/tools/paper.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="7" aria-pressed="false" aria-label="BatFi" title="BatFi"><img class="dock-icon" src="images/tools/batfi.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="8" aria-pressed="false" aria-label="Thaw" title="Thaw"><img class="dock-icon" src="images/tools/thaw.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="9" aria-pressed="false" aria-label="Vorssaint" title="Vorssaint"><img class="dock-icon" src="images/tools/vorssaint.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="10" aria-pressed="false" aria-label="Expensa" title="Expensa"><img class="dock-icon" src="images/tools/expensa.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="11" aria-pressed="false" aria-label="Immich" title="Immich"><img class="dock-icon" src="images/tools/immich.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
+            <button class="dock-btn" type="button" data-i="12" aria-pressed="false" aria-label="Ivory" title="Ivory"><img class="dock-icon" src="images/tools/ivory.png" alt="" width="96" height="96" loading="lazy" decoding="async"></button>
             </div>
           </div>
         </div>
@@ -2922,7 +2965,7 @@ body.game-active .footer-links a {
 
       <h3 class="about-section-title">Readings</h3>
       <p class="readings-subtitle">What I've been reading.</p>
-      <div id="readings-list"><p class="readings-loading" style="color:var(--text-muted);font-size:0.85rem;">Loading…</p></div>
+      <div id="readings-list"></div>
 
       <h3 class="about-section-title" style="margin-top:3.5rem;">Cool links</h3>
       <p class="readings-subtitle">Things on the internet worth a visit.</p>
@@ -3299,7 +3342,7 @@ body.game-active .footer-links a {
 
         <div class="iteration-result">
           <div class="iteration-result-q">Did it work?</div>
-          <div class="iteration-result-a">Yes, but incomplete. Report creation time dropped 75%, but clients still struggled with internal storytelling. They could show data but couldn't connect it to business outcomes.</div>
+          <div class="iteration-result-a">Yes, but incomplete. Report creation time dropped 75% in the first release, but clients still struggled with internal storytelling. They could show data but couldn't connect it to business outcomes.</div>
         </div>
         <img class="case-image" src="images/dashboard-inline2.png" alt="Drag-and-drop dashboard builder with modular metric widgets">
       </section>
@@ -3343,7 +3386,7 @@ body.game-active .footer-links a {
           </div>
           <div class="outcome-item" role="listitem">
             <div class="outcome-num">4h→10m</div>
-            <div class="outcome-desc">report generation time</div>
+            <div class="outcome-desc">report generation time (96% faster)</div>
           </div>
         </div>
       </section>
@@ -3475,7 +3518,7 @@ body.game-active .footer-links a {
             <div class="outcome-desc">components consolidated</div>
           </div>
           <div class="outcome-item" role="listitem">
-            <div class="outcome-num">3 yrs</div>
+            <div class="outcome-num">5 yrs</div>
             <div class="outcome-desc">maintained &amp; growing</div>
           </div>
         </div>
@@ -4688,7 +4731,7 @@ const READING_LIST = [
 })();
 </script>
 <script>
-(function(){var a=document.getElementById("mail-link");if(!a)return;a.addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});})();
+(function(){document.querySelectorAll("a[data-u][data-d]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();location.href="mailto:"+a.dataset.u+"@"+a.dataset.d;});});})();
 </script>
 <script>
 /* ══ Eye tracker ═══════════════════════════════════════════
@@ -5455,5 +5498,43 @@ const READING_LIST = [
   if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2500);
   sync();
   window.agentView = { open: open, close: close, isOpen: function () { return isOpen; } };
+})();
+</script>
+
+<script>
+/* The stickers in the About card can be dragged: they lift while held, stay inside the card, and the last one touched sits on top. */
+(function () {
+  var card = document.querySelector('.about-intro');
+  if (!card) return;
+  var top = 5;
+  Array.prototype.forEach.call(card.querySelectorAll('.sticker'), function (st) {
+    var id = null, sx = 0, sy = 0, ox = 0, oy = 0, cx = 0, cy = 0;
+    st.setAttribute('draggable', 'false');
+    st.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || id !== null) return;
+      e.preventDefault();
+      id = e.pointerId; try { st.setPointerCapture(id); } catch (err) {}
+      sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(st.style.getPropertyValue('--dx')) || 0; oy = parseFloat(st.style.getPropertyValue('--dy')) || 0;
+      var r = st.getBoundingClientRect();           /* the centre without the current offset, for keeping it inside the card */
+      cx = r.left + r.width / 2 - ox; cy = r.top + r.height / 2 - oy;
+      st.style.zIndex = ++top;
+      st.classList.add('is-dragging');
+    });
+    st.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== id) return;
+      var c = card.getBoundingClientRect();
+      var dx = ox + (e.clientX - sx), dy = oy + (e.clientY - sy);
+      dx = Math.max(c.left + 12 - cx, Math.min(c.right - 12 - cx, dx));
+      dy = Math.max(c.top + 12 - cy, Math.min(c.bottom - 12 - cy, dy));
+      st.style.setProperty('--dx', dx + 'px'); st.style.setProperty('--dy', dy + 'px');
+    });
+    function end(e) {
+      if (e.pointerId !== id) return;
+      id = null; st.classList.remove('is-dragging');
+      try { st.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  });
 })();
 </script>
