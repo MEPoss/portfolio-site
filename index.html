@@ -324,6 +324,8 @@ body.page-active .nav-links a {
   color: var(--text-muted);
 }
 
+.nav-links a { white-space: nowrap; }
+@media (max-width: 480px) { .nav-links { gap: 0.6rem; } .nav-links a { font-size: 0.76rem; } #main-nav .nav-right { gap: 0.9rem; } #main-nav .nav-links { gap: 0.6rem; } }
 .nav-links .nav-ext { width: 0.95em; height: 0.95em; vertical-align: -0.12em; margin-left: 0.1em; }
 
 .nav-links a:hover,
@@ -561,7 +563,7 @@ h1.home-title {
 
 .text-italic { font-style: italic; }
 .text-mono { font-family: 'Geist Pixel', 'DM Sans', sans-serif; font-size: 0.85em; letter-spacing: 0.01em; }
-.text-strike { text-decoration: line-through; text-decoration-color: var(--accent); }
+.text-strike { text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-decoration-skip-ink: none; }
 .text-accent { color: var(--accent); font-weight: 600; }
 
 /* Work section on home */
@@ -1037,11 +1039,10 @@ svg.lucide {
 .book-status.is-finished { color: var(--text-muted); }
 
 @media (max-width: 640px) {
-  .readings-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 400px) {
-  .readings-grid { grid-template-columns: 1fr; }
+  .readings-grid { grid-template-columns: repeat(3, 1fr); gap: 1.4rem 0.9rem; }
+  .book-card { gap: 0.4rem; }
+  .book-title { font-size: 0.8rem; line-height: 1.3; }
+  .book-author, .book-status { font-size: 0.7rem; }
 }
 
 /* the employer's logo, set inline with the text */
@@ -1495,6 +1496,7 @@ a.dock-item:hover, a.dock-item:focus-visible { border-color: var(--accent); }
 .st-arrow { width: 24%; left: 14%; top: 50%; --rot: -8deg; }
 .st-ball { width: 28%; left: 8%; top: 8%; --rot: 10deg; }
 .st-eye { width: 46%; right: -8%; top: 60%; --rot: -6deg; }
+.st-mac { width: 52%; left: 16%; top: 62%; --rot: 8deg; }
 /* a soft dotted pattern in the card, strongest on the right and fading out toward the left */
 .about-intro::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -2238,6 +2240,32 @@ p.body-text:last-child { margin-bottom: 0; }
   .nav-links a { font-size: 0.82rem; }
 }
 
+/* ── Mobile: the top bar keeps just the logo and the theme/view switch; the links move to a floating bar at the bottom ── */
+.bottom-nav, .nav-contact, .nav-cv-m { display: none; }
+@media (max-width: 640px) {
+  #main-nav .nav-links, #main-nav .mode-switch { display: none; }
+  .nav-cv-m { display: inline-flex; align-items: center; gap: 0.15rem; min-height: 36px; padding: 0 0.9rem; border-radius: 999px; border: 1px solid var(--divider); color: var(--text); font-size: 0.84rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .nav-cv-m .nav-ext { width: 0.9em; height: 0.9em; }
+  #main-nav .nav-right { gap: 0.5rem; }
+  .nav-contact { display: inline-flex; align-items: center; min-height: 36px; padding: 0 1rem; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 0.84rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .bottom-nav {
+    display: flex; gap: 2px; position: fixed; z-index: 100; left: 50%; transform: translateX(-50%);
+    bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 440px; padding: 6px;
+    border: 1px solid var(--divider); border-radius: 999px; background: var(--nav-bg);
+    backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    box-shadow: 0 8px 28px rgba(0,0,0,.18);
+  }
+  .bottom-nav a {
+    flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 0.15rem; min-height: 44px; padding: 0 4px;
+    border-radius: 999px; text-decoration: none; font-size: 0.84rem; font-weight: 500; color: var(--text-muted);
+    transition: background .2s, color .2s; white-space: nowrap;
+  }
+  .bottom-nav a .nav-ext { width: 0.9em; height: 0.9em; }
+  .bottom-nav a[aria-current="page"] { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); font-weight: 600; }
+  body.game-active .bottom-nav { display: none; }
+  .site-footer { padding-bottom: 6.5rem; }
+}
+
 /* ── FOOTER ──────────────────────────────────────────── */
 .footer-privacy { margin: 0.75rem 0 0; text-align: center; font-size: 0.72rem; color: var(--text-muted); opacity: 0.85; }
 .site-footer {
@@ -2270,7 +2298,7 @@ body.game-active {
   max-width: 720px;
   margin: 0 auto;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
@@ -2295,6 +2323,17 @@ body.page-active .footer-copy { color: var(--text-muted); }
 body.home-active .footer-links a { color: var(--text-muted); }
 body.page-active .footer-links a { color: var(--text-muted); }
 .footer-links a:hover { color: var(--accent); }
+
+.footer-id { display: flex; flex-direction: column; gap: 0.2rem; }
+.footer-name { margin: 0; font-size: 1rem; font-weight: 500; color: var(--text); }
+.footer-role { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
+.footer-links a { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.88rem; }
+.footer-links a .lucide { width: 0.95em; height: 0.95em; }
+.footer-bottom { max-width: 720px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--divider); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; }
+.footer-bottom p { margin: 0; }
+.footer-bottom .footer-privacy { text-align: right; }
+.footer-copy .lucide { width: 0.9em; height: 0.9em; vertical-align: -0.1em; }
+@media (max-width: 560px) { .footer-inner { flex-direction: column; align-items: flex-start; gap: 1.1rem; } .footer-bottom { flex-direction: column; align-items: flex-start; } .footer-bottom .footer-privacy { text-align: left; } }
 
 /* The footer's Email/LinkedIn links normally sit only ~20px apart with a
    ~20px-tall hitbox - fine for reading, too tight to reliably aim a bullet
@@ -2623,6 +2662,8 @@ body.game-active .footer-links a {
       <li><a href="#/ideas" id="nav-ideas">Ideas</a></li>
       <li><a href="/ugo-possenti-cv.pdf" id="nav-cv" target="_blank" rel="noopener">CV <svg class="lucide nav-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li>
     </ul>
+    <a class="nav-cv-m" href="/ugo-possenti-cv.pdf" target="_blank" rel="noopener">CV <svg class="lucide nav-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    <a class="nav-contact" href="#" data-u="ugo.possenti" data-d="gmail.com" rel="nofollow">Contact me</a>
     <div class="mode-switch" role="group" aria-label="Theme and view">
       <button class="mode-btn" type="button" data-mode="light" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
       <button class="mode-btn" type="button" data-mode="dark" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
@@ -2630,6 +2671,13 @@ body.game-active .footer-links a {
       <span class="mode-tip" aria-hidden="true">Agent</span>
     </div>
   </div>
+</nav>
+
+<nav class="bottom-nav" id="bottom-nav" aria-label="Main">
+  <a href="#/" id="bn-home">Home</a>
+  <a href="#/about" id="bn-about">About</a>
+  <a href="#/#design" id="bn-work">Work</a>
+  <a href="#/ideas" id="bn-ideas">Ideas</a>
 </nav>
 
 <canvas id="starfield" aria-hidden="true"></canvas>
@@ -2663,7 +2711,7 @@ body.game-active .footer-links a {
 
       <div class="home-bio">
         <p>I'm a Product Designer based in Italy 🇮🇹, passionate about turning complexity into clarity.</p>
-        <p>I design digital experiences that bridge product, <span class="text-italic">business</span>, and <span class="text-mono">technology</span>. From empowering users through thoughtful workflows to creating playful, engaging interfaces inspired by <span class="text-strike">games</span> and space (when possible).</p>
+        <p>I design digital experiences that bridge product, business, and technology. From empowering users through thoughtful workflows to creating playful, engaging interfaces inspired by <span class="text-strike">games</span> and space (when possible).</p>
         <p>Currently at <strong class="text-accent">Treedom</strong><img class="inline-logo" src="images/companies/treedom.svg" alt="" width="40" height="40"> making satellite data readable for people and sustainability measurable for businesses. Previously built open-source app for 120,000 students and co-designed educational platforms that teachers actually enjoy using.</p>
         <p>When I'm not designing, you'll find me exploring comics, video games, or dreaming about the stars.</p>
       </div>
@@ -2897,6 +2945,7 @@ body.game-active .footer-links a {
           <img class="sticker st-ball" src="images/stickers/ball.png" alt="" width="332" height="332">
           <img class="sticker st-arrow" src="images/stickers/arrow.png" alt="" width="320" height="332">
           <img class="sticker st-eye" src="images/stickers/eye.png" alt="" width="332" height="332">
+          <img class="sticker st-mac" src="images/stickers/mac.png" alt="" width="340" height="340">
         </div>
       </div>
 
@@ -3597,13 +3646,20 @@ body.game-active .footer-links a {
 <!-- ── GLOBAL FOOTER ──────────────────────────────────── -->
 <footer class="site-footer" role="contentinfo">
   <div class="footer-inner">
-    <p class="footer-copy">Made with <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> in Italy &nbsp;·&nbsp; © Ugo Possenti 2026</p>
-    <div class="footer-links" aria-label="Social links">
+    <div class="footer-id">
+      <p class="footer-name">Ugo Possenti</p>
+      <p class="footer-role">Product Designer based in Italy</p>
+    </div>
+    <div class="footer-links" aria-label="Contact and links">
       <a href="#" id="mail-link" data-u="ugo.possenti" data-d="gmail.com" rel="nofollow">Email</a>
-      <a href="https://www.linkedin.com/in/ugo-possenti/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/ugo-possenti/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="lucide nav-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <a href="/ugo-possenti-cv.pdf" target="_blank" rel="noopener">CV <svg class="lucide nav-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
     </div>
   </div>
-  <p class="footer-privacy">This site counts visits and clicks anonymously: no cookies, no profile of you.</p>
+  <div class="footer-bottom">
+    <p class="footer-copy">© Ugo Possenti 2026 &nbsp;·&nbsp; Made with <svg class="lucide" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> in Italy</p>
+    <p class="footer-privacy">This site counts visits and clicks anonymously: no cookies, no profile of you.</p>
+  </div>
   <p class="konami-hint" aria-hidden="true">↑ ↑ ↓ ↓ ← → ← → B A</p>
 </footer>
 <script>
@@ -3766,6 +3822,11 @@ function navigate() {
   document.getElementById('nav-about').removeAttribute('aria-current');
   document.getElementById('nav-work').removeAttribute('aria-current');
   document.getElementById('nav-ideas').removeAttribute('aria-current');
+  ['home','about','work','ideas'].forEach(k => document.getElementById('bn-' + k).removeAttribute('aria-current'));
+  (function () {
+    const k = (pageId === 'page-ideas' || isProject) ? 'ideas' : pageId === 'page-about' ? 'about' : pageId === 'page-home' ? (anchor === 'design' ? 'work' : 'home') : null;
+    if (k) document.getElementById('bn-' + k).setAttribute('aria-current', 'page');
+  })();
 
   if (pageId === 'page-ideas' || isProject) {
     document.getElementById('nav-ideas').setAttribute('aria-current', 'page');
@@ -3794,7 +3855,7 @@ navigate(); // initial
 // Intercept all anchor clicks
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
+  if (!a || a.hasAttribute('data-u')) return;   // the email links open mailto: themselves
   e.preventDefault();
   const href = a.getAttribute('href');
   location.hash = href.startsWith('#') ? href : '#' + href;
