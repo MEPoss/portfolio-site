@@ -1,0 +1,14 @@
+# Ugo Possenti
+
+> Product Designer based in Italy, currently at Treedom. Portfolio with case studies, side projects and experience.
+
+## Pages
+
+- [Portfolio as markdown](https://www.ugopossenti.com/agent.md): the whole site in one plain-text page
+- [Home and case studies](https://www.ugopossenti.com/): ESA Satellite Tree Monitoring, Digital School Register, Treedom B2B Dashboard, Treedom Design System
+- [Side projects](https://www.ugopossenti.com/#/ideas): brOS, Google Photos Takeout Fixer, Pantry, Koffeeg and more
+- [About](https://www.ugopossenti.com/#/about): bio, experience, tools, listening, readings
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/ugo-possenti/)

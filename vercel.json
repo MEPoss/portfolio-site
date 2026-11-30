@@ -24,5 +24,25 @@
       "source": "/infostud/:path*",
       "destination": "https://openstud.ugopossenti.com/:path*"
     }
+  ],
+  "headers": [
+    {
+      "source": "/agent.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   ]
 }
