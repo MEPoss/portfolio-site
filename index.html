@@ -33,7 +33,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/markdown" href="/agent.md" title="Portfolio as markdown">
 <script>document.documentElement.classList.add('js');</script>
-<meta name="theme-color" content="#38BF77">
+<meta name="theme-color" content="#3DBA7A">
 <meta name="msapplication-TileColor" content="#0C0C0B">
 
 <!-- Vercel Web Analytics -->
@@ -100,60 +100,60 @@
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.55);
 
   --lucide-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
-  --accent-green: #38BF77;
-  --accent-orange: #A8501F; /* AA-safe (4.98:1) as text on the light cream bg */
+  --accent-green: #3DBA7A;
+  --accent-forest: #1F7A4B; /* AA-safe (about 5:1) as text on the light off-white bg */
   --accent: var(--accent-green);
   --accent-text: #0C0C0B; /* text color for content sitting ON TOP of --accent (8.28:1 on green) */
   --ship-color: #FFFFFF; /* game ship - white reads clearly against the dark bg */
-  --accent-dim: rgba(56,191,119,0.10);
-  --tag-bg: rgba(56,191,119,0.12);
-  --tag-text: #38BF77;
+  --accent-dim: rgba(61,186,122,0.10);
+  --tag-bg: rgba(61,186,122,0.12);
+  --tag-text: #3DBA7A;
   --outcome-num: var(--accent);
   --section-label: var(--accent);
   --card-border-hover: var(--accent);
   --status-reading: #C9762E;
 }
 
-/* Light theme: cream background, warm orange accent. Applies whenever the
+/* Light theme: cool off-white background, green accent. Applies whenever the
    effective theme is light - either system preference (no manual override)
    or the navbar toggle forcing light. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #F5F4F0;
-    --text: #1E1D1A;
-    --text-muted: #595550;
+    --bg: #F5F7F6;
+    --text: #161D19;
+    --text-muted: #515C57;
     --card-bg: #FFFFFF;
-    --card-border: #DDDBD6;
-    --divider: #DDDBD6;
-    --nav-bg: rgba(245,244,240,0.66);
+    --card-border: #D8DFDB;
+    --divider: #D8DFDB;
+    --nav-bg: rgba(245,247,246,0.66);
     --surface: #FFFFFF;
     --shadow-sm: 0 1px 2px rgba(20,16,10,0.05), 0 6px 20px -10px rgba(20,16,10,0.14);
-    --accent: var(--accent-orange);
+    --accent: var(--accent-forest);
     --accent-text: #FFFFFF; /* text color for content sitting ON TOP of --accent (5.48:1 on orange - black only reaches 3.57:1) */
     --ship-color: #0C0C0B;
-    --accent-dim: rgba(217,102,44,0.10);
-    --tag-bg: rgba(217,102,44,0.12);
-    --tag-text: #A8501F;
-    --status-reading: #A8501F; /* darker than the dark-theme value - 4.98:1 on cream */
+    --accent-dim: rgba(31,122,75,0.10);
+    --tag-bg: rgba(31,122,75,0.12);
+    --tag-text: #1F7A4B;
+    --status-reading: #1F7A4B; /* darker than the dark-theme value - 4.98:1 on cream */
   }
 }
 
 :root[data-theme="light"] {
-  --bg: #F5F4F0;
-  --text: #1E1D1A;
-  --text-muted: #595550;
+  --bg: #F5F7F6;
+  --text: #161D19;
+  --text-muted: #515C57;
   --card-bg: #FFFFFF;
-  --card-border: #DDDBD6;
-  --divider: #DDDBD6;
-  --nav-bg: rgba(245,244,240,0.66);
+  --card-border: #D8DFDB;
+  --divider: #D8DFDB;
+  --nav-bg: rgba(245,247,246,0.66);
   --surface: #FFFFFF;
   --shadow-sm: 0 1px 2px rgba(20,16,10,0.05), 0 6px 20px -10px rgba(20,16,10,0.14);
-  --accent: var(--accent-orange);
+  --accent: var(--accent-forest);
   --accent-text: #FFFFFF;
   --ship-color: #0C0C0B;
-  --accent-dim: rgba(217,102,44,0.10);
-  --tag-bg: rgba(217,102,44,0.12);
-  --tag-text: #A8501F;
+  --accent-dim: rgba(31,122,75,0.10);
+  --tag-bg: rgba(31,122,75,0.12);
+  --tag-text: #1F7A4B;
 }
 
 :root[data-theme="dark"] {
@@ -169,9 +169,9 @@
   --accent: var(--accent-green);
   --accent-text: #0C0C0B;
   --ship-color: #FFFFFF;
-  --accent-dim: rgba(56,191,119,0.10);
-  --tag-bg: rgba(56,191,119,0.12);
-  --tag-text: #38BF77;
+  --accent-dim: rgba(61,186,122,0.10);
+  --tag-bg: rgba(61,186,122,0.12);
+  --tag-text: #3DBA7A;
 }
 
 /* ── RESET & BASE ────────────────────────────────────── */
@@ -772,7 +772,7 @@ h2.page-title {
 }
 .project-list { list-style: none; margin: 0; padding: 0; }
 .project-row {
-  display: grid; grid-template-columns: 5.5rem 7.25rem 1fr; gap: 0 1.5rem; align-items: start;
+  display: grid; grid-template-columns: 4.5rem 12.5rem 1fr; gap: 0 1.5rem; align-items: start;
   padding: 1.1rem 0; text-decoration: none; color: inherit;
 }
 .project-year { font-family: 'Geist Pixel', 'DM Sans', sans-serif; font-size: 1.15rem; color: var(--text-muted); padding-top: 0.15rem; }
@@ -797,7 +797,7 @@ a.project-row:hover .project-arrow { transform: translateX(3px); }
 a.project-row:hover .project-title { color: var(--accent); }
 a.project-row:hover .project-arrow { color: var(--accent); }
 .project-rule { border: 0; border-top: 1px solid var(--divider); margin: 1.25rem 0; }
-.project-note { font-size: 0.82rem; font-style: italic; color: var(--text-muted); margin: 0.5rem 0 0; padding-left: 7rem; }
+.project-note { font-size: 0.82rem; font-style: italic; color: var(--text-muted); margin: 0.5rem 0 0; padding-left: 6rem; }
 .project-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .ext-link { white-space: nowrap; }
 .ext-link .ext-arrow { margin-left: 0.2em; width: 0.85em; height: 0.85em; vertical-align: -0.05em; transition: transform 0.2s cubic-bezier(0.24, 1.34, 0.38, 1); }
@@ -807,7 +807,7 @@ a.project-row:hover .project-arrow { color: var(--accent); }
 @media (max-width: 760px) {
   .feature-card { flex-direction: column; }
   .feature-media { flex: none; min-height: 0; aspect-ratio: 1.3; border-right: 0; border-bottom: 1px solid var(--divider); }
-  .project-row { grid-template-columns: 5.5rem 1fr; row-gap: 0.6rem; }
+  .project-row { grid-template-columns: 9rem 1fr; gap: 0.6rem 1rem; }
   .project-year { grid-column: 1 / -1; padding-top: 0; }
   .project-thumb { grid-column: 1; }
   .project-note { padding-left: 0; }
@@ -959,7 +959,7 @@ svg.lucide {
   width: 5px;
   background: repeating-linear-gradient(
     to bottom,
-    #F5F4F0 0px, #F5F4F0 2px,
+    #F5F7F6 0px, #F5F7F6 2px,
     #E4E2DC 2px, #E4E2DC 3px
   );
   border-radius: 0 4px 4px 0;
@@ -2104,12 +2104,12 @@ p.body-text:last-child { margin-bottom: 0; }
   border-radius: 999px;
   cursor: pointer;
   margin-top: 1.5rem;
-  box-shadow: 0 2px 16px rgba(56,191,119,0.45), 0 1px 4px rgba(0,0,0,0.4);
+  box-shadow: 0 2px 16px rgba(61,186,122,0.45), 0 1px 4px rgba(0,0,0,0.4);
   transition: transform 0.15s, box-shadow 0.15s;
 }
 #konami-overlay .konami-play-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 4px 22px rgba(56,191,119,0.6), 0 2px 8px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 22px rgba(61,186,122,0.6), 0 2px 8px rgba(0,0,0,0.4);
 }
 #konami-overlay .konami-play-btn:focus-visible {
   outline: 2px solid var(--text);
@@ -2135,7 +2135,7 @@ p.body-text:last-child { margin-bottom: 0; }
   background: rgba(12,12,11,0.85);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(56,191,119,0.3);
+  border: 1px solid rgba(61,186,122,0.3);
   border-radius: 10px;
   opacity: 0;
   pointer-events: none;
@@ -2241,7 +2241,7 @@ p.body-text:last-child { margin-bottom: 0; }
 }
 
 /* ── Mobile: the top bar keeps just the logo and the theme/view switch; the links move to a floating bar at the bottom ── */
-.bottom-nav, .nav-contact, .nav-cv-m { display: none; }
+.bottom-nav, .nav-contact, .nav-cv-m, .bn-pill { display: none; }
 @media (max-width: 640px) {
   #main-nav .nav-links, #main-nav .mode-switch { display: none; }
   .nav-cv-m { display: inline-flex; align-items: center; gap: 0.15rem; min-height: 36px; padding: 0 0.9rem; border-radius: 999px; border: 1px solid var(--divider); color: var(--text); font-size: 0.84rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
@@ -2261,7 +2261,15 @@ p.body-text:last-child { margin-bottom: 0; }
     transition: background .2s, color .2s; white-space: nowrap;
   }
   .bottom-nav a .nav-ext { width: 0.9em; height: 0.9em; }
-  .bottom-nav a[aria-current="page"] { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); font-weight: 600; }
+  .bottom-nav a { position: relative; z-index: 1; transition: color .35s ease, transform .2s ease; }
+  .bottom-nav a:active { transform: scale(0.95); }
+  .bottom-nav a[aria-current="page"] { color: var(--text); }
+  /* the highlight is one pill that glides to the current page instead of each link lighting up on its own */
+  .bn-pill { display: block; position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: var(--bn-w, 0px); transform: translateX(var(--bn-x, 0px)); border-radius: 999px; background: color-mix(in srgb, var(--text) 10%, transparent); opacity: 0; pointer-events: none;
+    transition: transform .55s cubic-bezier(0.22, 1, 0.36, 1), width .55s cubic-bezier(0.22, 1, 0.36, 1), opacity .3s ease; }
+  .bn-pill.is-on { opacity: 1; }
+  .bn-pill.no-anim { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .bn-pill { transition: opacity .2s ease; } .bottom-nav a { transition: color .2s ease; } }
   body.game-active .bottom-nav { display: none; }
   .site-footer { padding-bottom: 6.5rem; }
 }
@@ -2373,7 +2381,7 @@ body.game-active .footer-links a {
   background: rgba(12,12,11,0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(56,191,119,0.3);
+  border: 1px solid rgba(61,186,122,0.3);
   border-radius: 8px;
   padding: 0.4rem 0.75rem;
   font-family: 'Geist Pixel', 'DM Sans', sans-serif;
@@ -2471,7 +2479,7 @@ body.game-active .footer-links a {
   margin-top: -7px;
   border-radius: 50%;
   border: 2px solid var(--accent);
-  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(56,191,119,0.5) 50%, transparent 75%);
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(61,186,122,0.5) 50%, transparent 75%);
   pointer-events: none;
   z-index: 9002;
   animation: game-explode 0.55s ease-out forwards;
@@ -2526,7 +2534,7 @@ body.game-active .footer-links a {
 .el-hit {
   outline: 2px solid var(--accent) !important;
   outline-offset: 2px;
-  background-color: rgba(56,191,119,0.1) !important;
+  background-color: rgba(61,186,122,0.1) !important;
   position: relative;
   z-index: 1;
 }
@@ -2575,7 +2583,7 @@ body.game-active .footer-links a {
 .game-target {
   position: fixed;
   padding: 0.28rem 0.6rem;
-  border: 1px solid rgba(56,191,119,0.45);
+  border: 1px solid rgba(61,186,122,0.45);
   border-radius: 4px;
   font-size: 0.7rem;
   color: var(--accent);
@@ -2610,7 +2618,7 @@ body.game-active .footer-links a {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 2px solid rgba(56,191,119,0.45);
+  border: 2px solid rgba(61,186,122,0.45);
   background: rgba(12,12,11,0.8);
   color: var(--accent);
   font-size: 1rem;
@@ -2674,6 +2682,7 @@ body.game-active .footer-links a {
 </nav>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="Main">
+  <span class="bn-pill" aria-hidden="true"></span>
   <a href="#/" id="bn-home">Home</a>
   <a href="#/about" id="bn-about">About</a>
   <a href="#/#design" id="bn-work">Work</a>
@@ -2732,7 +2741,7 @@ body.game-active .footer-links a {
           </a>
 
           <a class="work-card" href="#/register" role="listitem" aria-label="Digital School Register, iOS, Android, Web, Apr to Jul 2021">
-            <img class="work-card-image" src="images/work/register.jpg" alt="" width="1600" height="1000" loading="lazy">
+            <video class="work-card-image" src="images/work/register.mp4" poster="images/work/register.jpg" width="1200" height="750" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" data-clip></video>
             <span class="work-card-meta"><svg class="lucide lucide-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>iOS, Android, Web · Apr - Jul 2021</span>
             <span class="work-card-title">Digital School Register</span>
             <span class="work-card-desc">Modernizing Italy's education infrastructure while achieving 95% adoption among 3,000+ teachers.</span>
@@ -2744,7 +2753,7 @@ body.game-active .footer-links a {
           </a>
 
           <a class="work-card" href="#/dashboard" role="listitem" aria-label="Treedom B2B Dashboard, Web Platform, Feb 2024 to Present">
-            <img class="work-card-image" src="images/work/dashboard.jpg" alt="" width="1600" height="1000" loading="lazy">
+            <video class="work-card-image" src="images/work/dashboard.mp4" poster="images/work/dashboard.jpg" width="1200" height="750" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" data-clip></video>
             <span class="work-card-meta"><svg class="lucide lucide-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Web Platform · Feb 2024 - Present</span>
             <span class="work-card-title">Treedom B2B Dashboard</span>
             <span class="work-card-desc">Empowering companies to track environmental impact, increasing retention by 40% and identifying €2M in new opportunities.</span>
@@ -2825,7 +2834,7 @@ body.game-active .footer-links a {
       <ul class="project-list">
         <li><div class="project-row">
           <span class="project-year">2025</span>
-          <span class="project-thumb project-thumb-empty" aria-hidden="true"></span>
+          <img class="project-thumb" src="images/ideas/money-wallet.jpg" alt="" width="464" height="244" loading="lazy" decoding="async">
           <div class="project-main">
             <div class="project-head"><h4 class="project-title">Money Wallet App</h4><span class="pill pill-quiet">Abandoned</span></div>
             <p class="idea-card-meta">iOS app · 2025</p>
@@ -2835,7 +2844,7 @@ body.game-active .footer-links a {
         </div></li>
         <li><div class="project-row">
           <span class="project-year">2025</span>
-          <span class="project-thumb project-thumb-empty" aria-hidden="true"></span>
+          <img class="project-thumb" src="images/ideas/immich.jpg" alt="" width="464" height="244" loading="lazy" decoding="async">
           <div class="project-main">
             <div class="project-head"><h4 class="project-title">Immich Photo Server</h4></div>
             <p class="idea-card-meta">RaspberryPi · 2025 – 2026</p>
@@ -3827,6 +3836,7 @@ function navigate() {
     const k = (pageId === 'page-ideas' || isProject) ? 'ideas' : pageId === 'page-about' ? 'about' : pageId === 'page-home' ? (anchor === 'design' ? 'work' : 'home') : null;
     if (k) document.getElementById('bn-' + k).setAttribute('aria-current', 'page');
   })();
+  if (window.__placeBN) window.__placeBN();
 
   if (pageId === 'page-ideas' || isProject) {
     document.getElementById('nav-ideas').setAttribute('aria-current', 'page');
@@ -5627,5 +5637,38 @@ const READING_LIST = [
     }
     st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
   });
+})();
+</script>
+<script>
+/* Work cards: short looping previews of the product, played only while on screen and never for people who prefer reduced motion */
+(function () {
+  var clips = document.querySelectorAll('video[data-clip]');
+  if (!clips.length) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }, { threshold: 0.25 });
+  clips.forEach(function (v) { v.muted = true; io.observe(v); });
+})();
+</script>
+<script>
+/* Bottom bar (mobile): the highlight pill glides to the link of the page you switch to */
+(function () {
+  var nav = document.getElementById('bottom-nav'), pill = nav && nav.querySelector('.bn-pill'), placed = false;
+  if (!nav || !pill) return;
+  function place() {
+    var cur = nav.querySelector('a[aria-current="page"]');
+    if (!cur || !nav.offsetWidth) { pill.classList.remove('is-on'); placed = false; return; }
+    if (!placed) pill.classList.add('no-anim');
+    pill.style.setProperty('--bn-x', cur.offsetLeft + 'px');
+    pill.style.setProperty('--bn-w', cur.offsetWidth + 'px');
+    pill.classList.add('is-on');
+    if (!placed) { void pill.offsetWidth; pill.classList.remove('no-anim'); placed = true; }
+  }
+  window.__placeBN = place;
+  window.addEventListener('resize', function () { placed = false; place(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placed = false; place(); });
+  place();
 })();
 </script>
