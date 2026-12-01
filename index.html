@@ -447,36 +447,51 @@ body.home-active .nav-links a[aria-current="page"] {
   box-shadow: 0 0 36px rgba(61,214,140,0.5), inset 0 0 90px rgba(61,214,140,0.22);
 }
 .agent-ring[hidden] { display: none; }
+/* crosshair: a horizontal and a vertical line leave the >_ icon when the agent view opens or closes */
+.agent-cross { position: fixed; inset: 0; z-index: 130; pointer-events: none; }
+.agent-cross[hidden] { display: none; }
+.agent-cross i { position: absolute; background: #3B82F6; opacity: 0; }
+.agent-cross.is-close i { background: #3DD68C; }
+.agent-cross .ch { left: 0; right: 0; height: 1px; }
+.agent-cross .cv { top: 0; bottom: 0; width: 1px; }
 html.agent-open body { overflow: hidden; }
 /* the nav stays on top and turns into a terminal bar while the agent view is open */
 body.agent-open nav#main-nav { --text: #e6eee9; --text-muted: #8fa39a; --divider: rgba(61,214,140,0.22); --nav-bg: rgba(7,10,8,0.7); --surface: #0c120f; }
 
-/* the underscore of the >_ icon blinks like a terminal cursor */
+/* the underscore of the >_ icon blinks like a terminal cursor, only while the agent view is on */
 @keyframes agentCaret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: no-preference) { .mode-agent .agent-cursor { animation: agentCaret 1.1s steps(1) infinite; } }
+@media (prefers-reduced-motion: no-preference) { .mode-agent[aria-pressed="true"] .agent-cursor { animation: agentCaret 1.1s steps(1) infinite; } }
 .agent-file { display: inline-flex; align-items: baseline; gap: 0.7rem; white-space: nowrap; }
 .agent-file b { color: #eafff3; font-weight: 600; letter-spacing: 0.04em; }
 .agent-ctx { margin-left: auto; }
 .agent-bar { flex: 0 1 140px; }
-/* a trace of every page the agent fetched, down the right side; each new fetch drops a new diamond */
-.agent-trace { position: fixed; top: 8.2rem; right: max(1.25rem, calc((100vw - 880px) / 2 - 5.6rem)); width: 48px; display: none; flex-direction: column; align-items: center; z-index: 2; pointer-events: none; }
-@media (min-width: 1200px) { .agent-trace { display: flex; } }
-.agent-step { position: relative; width: 44px; height: 44px; margin-top: 26px; pointer-events: auto; opacity: 0.55; transition: opacity 0.4s; }
+/* Dot-matrix gutters on both sides of the page; the trace of fetched pages is drawn in the same grid, each step a diamond of lit dots */
+.agent-side { position: fixed; top: 64px; bottom: 0; width: calc((100vw - 880px) / 2 - 16px); display: none; z-index: 2; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff' fill-opacity='.15'%3E%3Crect x='3' y='1' width='2' height='2'/%3E%3Crect x='-1' y='5' width='2' height='2'/%3E%3Crect x='7' y='5' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 8px 8px; }
+.agent-side-l { left: 0; border-right: 1px solid rgba(255,255,255,0.08); }
+.agent-side-r { right: 0; border-left: 1px solid rgba(255,255,255,0.08); }
+@media (min-width: 1200px) { .agent-side { display: block; } }
+.agent-trace { position: absolute; top: 80px; left: 16px; width: 48px; }
+.agent-step { position: relative; width: 48px; height: 40px; margin-top: 16px; pointer-events: auto; }
 .agent-step:first-child { margin-top: 0; }
-.agent-step::before { content: ''; position: absolute; left: 50%; top: -26px; height: 26px; border-left: 2px dotted rgba(61,214,140,0.5); transform-origin: top; }
-.agent-step:first-child::before { display: none; }
-.agent-step svg { display: block; width: 44px; height: 44px; overflow: visible; }
-.agent-step .d1, .agent-step .d2 { fill: none; stroke: #3DD68C; stroke-linecap: round; }
-.agent-step .d1 { stroke-width: 2.2; stroke-dasharray: 0.01 5; }
-.agent-step .d2 { stroke-width: 2.2; stroke-dasharray: 0.01 3.6; opacity: 0; }
-.agent-step.is-last { opacity: 1; }
+.agent-step svg { display: block; width: 48px; height: 40px; overflow: visible; transition: opacity 0.4s; }
+.agent-step rect { fill: #4fb27d; }
+.agent-step .d2 { opacity: 0; transition: opacity 0.4s; }
+/* on hover the diamond is wrapped by a larger outline (and sends a dotted line to the right); a step that is already selected keeps its filled middle */
+.agent-step .d3, .agent-step .d4 { opacity: 0; transition: opacity 0.35s ease; }
+.agent-step:hover .d3 { opacity: 0.9; }
+.agent-step:hover .d4 { opacity: 0.45; }
+.agent-step.is-last rect { fill: #6df0a8; }
 .agent-step.is-last .d2 { opacity: 1; }
+.agent-step::before { content: ''; position: absolute; left: 20px; top: -16px; width: 8px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect x='3' y='5' width='2' height='2' fill='%234fb27d' fill-opacity='.8'/%3E%3C/svg%3E") 0 0 / 8px 8px repeat-y; }
+.agent-step:first-child::before { display: none; }
 .agent-step.is-new { animation: agentStepIn 0.6s ease-out both; }
-.agent-step.is-new::before { animation: agentLine 0.45s ease-out both; }
+.agent-step.is-new::before { animation: agentLine 0.45s ease-out both; transform-origin: top; }
 @keyframes agentStepIn { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes agentLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-.agent-step.is-gone { opacity: 0 !important; transition: opacity 0.3s; }
-.agent-tip { position: absolute; right: calc(100% + 16px); top: 50%; transform: translateY(-50%); width: max-content; max-width: 340px; padding: 0.5rem 0.75rem; border: 1px solid rgba(255,255,255,0.32); border-radius: 3px; background: #0a0d0b; color: #9bb3a6; font-size: 0.74rem; line-height: 1.55; opacity: 0; transform: translateY(-50%) translateX(6px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap; }
+@keyframes agentLine { from { opacity: 0; } to { opacity: 1; } }
+.agent-step.is-gone { opacity: 0; transition: opacity 0.3s; }
+.agent-tip { position: absolute; right: calc(100% + 16px); top: 50%; transform: translateY(-50%) translateX(6px); width: max-content; max-width: 340px; padding: 0.5rem 0.75rem; border: 1px solid rgba(255,255,255,0.32); border-radius: 3px;
+  background: #0a0d0b; color: #9bb3a6; font-size: 0.74rem; line-height: 1.55; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap; z-index: 5; box-shadow: 0 0 0 100vmax transparent; }
 .agent-tip b { color: #eafff3; font-weight: 500; }
 .agent-step:hover .agent-tip { opacity: 1; transform: translateY(-50%); }
 @media (prefers-reduced-motion: reduce) { .agent-step.is-new, .agent-step.is-new::before { animation: none; } }
@@ -2114,6 +2129,17 @@ p.body-text:last-child { margin-bottom: 0; }
 }
 .crumbs a { color: inherit; text-decoration: none; transition: color 0.2s; }
 .crumbs a:hover, .crumbs a:focus-visible { color: var(--accent); }
+/* Underline that draws itself under the links when you hover them */
+.nav-links a, .footer-links a, .crumbs a, a.project-row .project-title, .project-note a {
+  background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1.5px;
+  padding-bottom: 0.12em; transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
+}
+.nav-links a:hover, .nav-links a:focus-visible, .footer-links a:hover, .footer-links a:focus-visible, .crumbs a:hover, .crumbs a:focus-visible,
+a.project-row:hover .project-title, a.project-row:focus-visible .project-title { background-size: 100% 1.5px; }
+.nav-links a[aria-current="page"]:hover { background-size: 0% 1.5px; }
+.project-note a { text-decoration: none; background-size: 100% 1px; }
+.project-note a:hover, .project-note a:focus-visible { background-size: 100% 2px; }
+@media (prefers-reduced-motion: reduce) { .nav-links a, .footer-links a, .crumbs a, a.project-row .project-title, .project-note a { transition: color 0.2s; } }
 .crumb-sep { opacity: 0.45; }
 .crumbs [aria-current] { color: var(--text); }
 
@@ -2752,10 +2778,12 @@ body.game-active .footer-links a {
     </div>
     <pre class="agent-pre" id="agent-pre"></pre>
   </div>
-  <aside class="agent-trace" id="agent-trace" aria-hidden="true"></aside>
+  <div class="agent-side agent-side-l" aria-hidden="true"></div>
+  <aside class="agent-side agent-side-r" aria-hidden="true"><div class="agent-trace" id="agent-trace"></div></aside>
   <div class="agent-chip" aria-hidden="true">text/html <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> text/markdown</div>
 </div>
 <div id="agent-ring" class="agent-ring" aria-hidden="true" hidden></div>
+<div id="agent-cross" class="agent-cross" aria-hidden="true" hidden><i class="ch"></i><i class="cv"></i></div>
 
 
 <main id="main">
@@ -5822,12 +5850,28 @@ const READING_LIST = [
     }
     raf = requestAnimationFrame(frame);
   }
+  /* a diamond of square dots on the side matrix's own grid (dots 8px apart, every other row shifted by 4px, rows 4px apart):
+     the outline is always lit, and the interior fills in for the step you are on */
+  function diamond() {
+    var d1 = '', d2 = '', d3 = '', dx, dy, m;
+    function sq(c, x, y) { return '<rect class="' + c + '" x="' + (23 + 4 * x) + '" y="' + (21 + 4 * y) + '" width="2" height="2"/>'; }
+    for (dy = -8; dy <= 8; dy++) for (dx = -8; dx <= 8; dx++) {
+      m = Math.abs(dx) + Math.abs(dy);
+      if ((dx + dy) % 2) continue;
+      if (m === 4) d1 += sq('d1', dx, dy); else if (m < 4) d2 += sq('d2', dx, dy); else if (m === 8) d3 += sq('d3', dx, dy);
+    }
+    for (dx = 10; dx <= 20; dx += 2) d3 += sq('d4', dx, 0);   /* a dotted line that leaves the diamond to the right */
+    return '<svg viewBox="0 0 48 40" aria-hidden="true">' + d3 + d1 + d2 + '</svg>';
+  }
+  /* keep the trace on the dot grid: its left edge sits on a multiple of 8 and the diamonds centre in the gutter */
+  function placeTrace() {}
+  window.addEventListener('resize', placeTrace);
   function addStep(path, tokens, total, how) {
     if (!trace) return;
     var n = steps.length + 1, el = document.createElement('div');
     var why = how === 'menu' ? 'from the site\'s menu, not the page' : how === 'page' ? 'from a link in the page' : 'the first page the agent reads';
     el.className = 'agent-step is-new';
-    el.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><path class="d1" d="M22 3 41 22 22 41 3 22Z"/><path class="d2" d="M22 13 31 22 22 31 13 22Z"/></svg>' +
+    el.innerHTML = diamond() +
       '<div class="agent-tip"><span>step ' + n + '</span> fetch <b>' + path + '</b><br>\u2192 ' + tokens + ' tokens \u00b7 context ' + fmt(total) + ' / 200k<br>' + why + '</div>';
     steps.forEach(function (s) { s.classList.remove('is-last'); });
     el.classList.add('is-last'); trace.appendChild(el); steps.push(el);
@@ -5845,6 +5889,24 @@ const READING_LIST = [
       decode(t, delay, before); addStep(path, tokens, ctx, how);
     });
   }
+  var crossEl = document.getElementById('agent-cross'), crossAnims = [];
+  function cross(o, dur, closing) {
+    if (!crossEl || calm) return;
+    crossAnims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); crossAnims = [];
+    var ch = crossEl.querySelector('.ch'), cv = crossEl.querySelector('.cv');
+    ch.getAnimations().concat(cv.getAnimations()).forEach(function (a) { a.cancel(); });
+    ch.style.top = o.y + 'px'; ch.style.transformOrigin = o.x + 'px 50%';
+    cv.style.left = o.x + 'px'; cv.style.transformOrigin = '50% ' + o.y + 'px';
+    crossEl.classList.toggle('is-close', !!closing); crossEl.hidden = false;
+    var ease = 'cubic-bezier(0.65, 0, 0.35, 1)';
+    /* opening: blue lines grow out of the icon, hold, fade. closing: green lines start at full length and shrink back into the icon */
+    function kf(axis) {
+      if (closing) return [{ transform: axis + '(1)', opacity: 1 }, { transform: axis + '(0)', opacity: 1, offset: 0.96 }, { transform: axis + '(0)', opacity: 0 }];
+      return [{ transform: axis + '(0)', opacity: 1 }, { transform: axis + '(1)', opacity: 1, offset: 0.5 }, { transform: axis + '(1)', opacity: 1, offset: 0.72 }, { transform: axis + '(1)', opacity: 0 }];
+    }
+    var a1 = ch.animate(kf('scaleX'), { duration: dur, easing: ease, fill: 'forwards' }), a2 = cv.animate(kf('scaleY'), { duration: dur, easing: ease, fill: 'forwards' });
+    crossAnims = [a1, a2]; a1.onfinish = function () { crossEl.hidden = true; crossAnims = []; };
+  }
   function cancelAnims() { anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = []; }
 
   function open() {
@@ -5854,9 +5916,9 @@ const READING_LIST = [
     view.hidden = false; view.scrollTop = 0; view.style.clipPath = ''; sync();
     var o = origin(), R = reach(o);
     cancelAnims();
-    ctx = 0; steps = []; if (trace) trace.innerHTML = ''; via = 'open';
+    ctx = 0; steps = []; if (trace) trace.innerHTML = ''; via = 'open'; placeTrace();
     if (calm) { showRoute(routeNow(), 'open', 0); view.focus({ preventScroll: true }); return; }
-    ring.hidden = false;
+    ring.hidden = false; cross(o, 1700);
     ring.style.cssText = 'left:' + (o.x - R) + 'px;top:' + (o.y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;';
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)', dur = 950;
     anims.push(view.animate([{ clipPath: 'circle(0px at ' + o.x + 'px ' + o.y + 'px)' }, { clipPath: 'circle(' + R + 'px at ' + o.x + 'px ' + o.y + 'px)' }], { duration: dur, easing: ease, fill: 'forwards' }));
@@ -5873,7 +5935,7 @@ const READING_LIST = [
     if (calm) { view.hidden = true; return; }
     var o = origin(), R = reach(o);
     cancelAnims();
-    ring.hidden = false;
+    ring.hidden = false; cross(o, 700, true);
     ring.style.cssText = 'left:' + (o.x - R) + 'px;top:' + (o.y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;';
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)', dur = 700;
     anims.push(view.animate([{ clipPath: 'circle(' + R + 'px at ' + o.x + 'px ' + o.y + 'px)' }, { clipPath: 'circle(0px at ' + o.x + 'px ' + o.y + 'px)' }], { duration: dur, easing: ease, fill: 'forwards' }));
