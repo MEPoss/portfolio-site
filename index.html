@@ -5889,23 +5889,27 @@ const READING_LIST = [
       decode(t, delay, before); addStep(path, tokens, ctx, how);
     });
   }
-  var crossEl = document.getElementById('agent-cross'), crossAnims = [];
-  function cross(o, dur, closing) {
+  var crossEl = document.getElementById('agent-cross'), crossTimer = 0;
+  /* two lines through the >_ icon that grow (blue, opening) or shrink (green, closing) together with the circle: each line is as long as the circle is wide,
+     so its ends always sit on the circle's edge, with the same duration and easing */
+  function cross(o, R, dur, closing) {
     if (!crossEl || calm) return;
-    crossAnims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); crossAnims = [];
+    clearTimeout(crossTimer);
     var ch = crossEl.querySelector('.ch'), cv = crossEl.querySelector('.cv');
     ch.getAnimations().concat(cv.getAnimations()).forEach(function (a) { a.cancel(); });
-    ch.style.top = o.y + 'px'; ch.style.transformOrigin = o.x + 'px 50%';
-    cv.style.left = o.x + 'px'; cv.style.transformOrigin = '50% ' + o.y + 'px';
+    ch.style.cssText = 'left:' + (o.x - R) + 'px;width:' + (2 * R) + 'px;right:auto;top:' + o.y + 'px;transform-origin:50% 50%;';
+    cv.style.cssText = 'top:' + (o.y - R) + 'px;height:' + (2 * R) + 'px;bottom:auto;left:' + o.x + 'px;transform-origin:50% 50%;';
+    /* the lines start behind the button: the whole layer is clipped with a hole where the button is */
+    var br = agentBtn.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    crossEl.style.clipPath = 'path(evenodd, "M0 0H' + W + 'V' + H + 'H0Z M' + br.left + ' ' + br.top + 'H' + br.right + 'V' + br.bottom + 'H' + br.left + 'Z")';
     crossEl.classList.toggle('is-close', !!closing); crossEl.hidden = false;
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)';
-    /* opening: blue lines grow out of the icon, hold, fade. closing: green lines start at full length and shrink back into the icon */
-    function kf(axis) {
-      if (closing) return [{ transform: axis + '(1)', opacity: 1 }, { transform: axis + '(0)', opacity: 1, offset: 0.96 }, { transform: axis + '(0)', opacity: 0 }];
-      return [{ transform: axis + '(0)', opacity: 1 }, { transform: axis + '(1)', opacity: 1, offset: 0.38 }, { transform: axis + '(1)', opacity: 1, offset: 0.6 }, { transform: axis + '(1)', opacity: 0 }];
-    }
-    var a1 = ch.animate(kf('scaleX'), { duration: dur, easing: ease, fill: 'forwards' }), a2 = cv.animate(kf('scaleY'), { duration: dur, easing: ease, fill: 'forwards' });
-    crossAnims = [a1, a2]; a1.onfinish = function () { crossEl.hidden = true; crossAnims = []; };
+    [[ch, 'scaleX'], [cv, 'scaleY']].forEach(function (p) {
+      p[0].animate(closing ? [{ transform: p[1] + '(1)' }, { transform: p[1] + '(0)' }] : [{ transform: p[1] + '(0)' }, { transform: p[1] + '(1)' }], { duration: dur, easing: ease, fill: 'both' });
+      /* visible for the whole move; when opening they fade out right after the circle has filled the screen */
+      p[0].animate(closing ? [{ opacity: 1 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], closing ? { duration: dur, fill: 'both' } : { delay: dur, duration: 260, easing: 'ease', fill: 'both' });
+    });
+    crossTimer = setTimeout(function () { crossEl.hidden = true; }, dur + (closing ? 40 : 300));
   }
   function cancelAnims() { anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = []; }
 
@@ -5918,7 +5922,7 @@ const READING_LIST = [
     cancelAnims();
     ctx = 0; steps = []; if (trace) trace.innerHTML = ''; via = 'open'; placeTrace();
     if (calm) { showRoute(routeNow(), 'open', 0); view.focus({ preventScroll: true }); return; }
-    ring.hidden = false; cross(o, 900);
+    ring.hidden = false; cross(o, R, 950);
     ring.style.cssText = 'left:' + (o.x - R) + 'px;top:' + (o.y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;';
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)', dur = 950;
     anims.push(view.animate([{ clipPath: 'circle(0px at ' + o.x + 'px ' + o.y + 'px)' }, { clipPath: 'circle(' + R + 'px at ' + o.x + 'px ' + o.y + 'px)' }], { duration: dur, easing: ease, fill: 'forwards' }));
@@ -5935,7 +5939,7 @@ const READING_LIST = [
     if (calm) { view.hidden = true; return; }
     var o = origin(), R = reach(o);
     cancelAnims();
-    ring.hidden = false; cross(o, 420, true);
+    ring.hidden = false; cross(o, R, 700, true);
     ring.style.cssText = 'left:' + (o.x - R) + 'px;top:' + (o.y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;';
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)', dur = 700;
     anims.push(view.animate([{ clipPath: 'circle(' + R + 'px at ' + o.x + 'px ' + o.y + 'px)' }, { clipPath: 'circle(0px at ' + o.x + 'px ' + o.y + 'px)' }], { duration: dur, easing: ease, fill: 'forwards' }));
