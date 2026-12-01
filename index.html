@@ -287,6 +287,8 @@ body::after { right: 2.25rem; }
 .nav-logo .av { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease; }
 body.nav-face-hidden .nav-logo .av { transform: translateY(115%); opacity: 0; }
 body.nav-face-still .nav-logo .av { transition: none; }
+/* in the agent view the hero face is covered, so the navbar face always shows */
+body.agent-open .nav-logo .av { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .nav-logo .av { transition: opacity 0.3s ease; } body.nav-face-hidden .nav-logo .av { transform: none; } }
 
 body.page-active .nav-logo .av {
