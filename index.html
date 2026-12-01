@@ -5906,8 +5906,8 @@ const READING_LIST = [
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)';
     [[ch, 'scaleX'], [cv, 'scaleY']].forEach(function (p) {
       p[0].animate(closing ? [{ transform: p[1] + '(1)' }, { transform: p[1] + '(0)' }] : [{ transform: p[1] + '(0)' }, { transform: p[1] + '(1)' }], { duration: dur, easing: ease, fill: 'both' });
-      /* visible for the whole move; when opening they fade out right after the circle has filled the screen */
-      p[0].animate(closing ? [{ opacity: 1 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], closing ? { duration: dur, fill: 'both' } : { delay: dur, duration: 260, easing: 'ease', fill: 'both' });
+      /* visible for the whole move; when opening they fade out quickly just before the circle has filled the screen */
+      p[0].animate(closing ? [{ opacity: 1 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], closing ? { duration: dur, fill: 'both' } : { delay: Math.round(dur * 0.62), duration: 100, easing: 'ease-out', fill: 'both' });
     });
     crossTimer = setTimeout(function () { crossEl.hidden = true; }, dur + (closing ? 40 : 300));
   }
