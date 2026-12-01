@@ -5902,7 +5902,7 @@ const READING_LIST = [
     /* opening: blue lines grow out of the icon, hold, fade. closing: green lines start at full length and shrink back into the icon */
     function kf(axis) {
       if (closing) return [{ transform: axis + '(1)', opacity: 1 }, { transform: axis + '(0)', opacity: 1, offset: 0.96 }, { transform: axis + '(0)', opacity: 0 }];
-      return [{ transform: axis + '(0)', opacity: 1 }, { transform: axis + '(1)', opacity: 1, offset: 0.5 }, { transform: axis + '(1)', opacity: 1, offset: 0.72 }, { transform: axis + '(1)', opacity: 0 }];
+      return [{ transform: axis + '(0)', opacity: 1 }, { transform: axis + '(1)', opacity: 1, offset: 0.38 }, { transform: axis + '(1)', opacity: 1, offset: 0.6 }, { transform: axis + '(1)', opacity: 0 }];
     }
     var a1 = ch.animate(kf('scaleX'), { duration: dur, easing: ease, fill: 'forwards' }), a2 = cv.animate(kf('scaleY'), { duration: dur, easing: ease, fill: 'forwards' });
     crossAnims = [a1, a2]; a1.onfinish = function () { crossEl.hidden = true; crossAnims = []; };
@@ -5918,7 +5918,7 @@ const READING_LIST = [
     cancelAnims();
     ctx = 0; steps = []; if (trace) trace.innerHTML = ''; via = 'open'; placeTrace();
     if (calm) { showRoute(routeNow(), 'open', 0); view.focus({ preventScroll: true }); return; }
-    ring.hidden = false; cross(o, 1700);
+    ring.hidden = false; cross(o, 900);
     ring.style.cssText = 'left:' + (o.x - R) + 'px;top:' + (o.y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;';
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)', dur = 950;
     anims.push(view.animate([{ clipPath: 'circle(0px at ' + o.x + 'px ' + o.y + 'px)' }, { clipPath: 'circle(' + R + 'px at ' + o.x + 'px ' + o.y + 'px)' }], { duration: dur, easing: ease, fill: 'forwards' }));
@@ -5935,7 +5935,7 @@ const READING_LIST = [
     if (calm) { view.hidden = true; return; }
     var o = origin(), R = reach(o);
     cancelAnims();
-    ring.hidden = false; cross(o, 700, true);
+    ring.hidden = false; cross(o, 420, true);
     ring.style.cssText = 'left:' + (o.x - R) + 'px;top:' + (o.y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;';
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)', dur = 700;
     anims.push(view.animate([{ clipPath: 'circle(' + R + 'px at ' + o.x + 'px ' + o.y + 'px)' }, { clipPath: 'circle(0px at ' + o.x + 'px ' + o.y + 'px)' }], { duration: dur, easing: ease, fill: 'forwards' }));
