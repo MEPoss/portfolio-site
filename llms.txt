@@ -5,6 +5,7 @@
 ## Pages
 
 - [Portfolio as markdown](https://www.ugopossenti.com/agent.md): the whole site in one plain-text page
+- [Each page as markdown](https://www.ugopossenti.com/agent/about.md): also work, ideas, esa, register, dashboard, design-system and the side projects, all under /agent/
 - [Home and case studies](https://www.ugopossenti.com/): ESA Satellite Tree Monitoring, Digital School Register, Treedom B2B Dashboard, Treedom Design System
 - [Side projects](https://www.ugopossenti.com/#/ideas): brOS, Google Photos Takeout Fixer, Pantry, Koffeeg and more
 - [About](https://www.ugopossenti.com/#/about): bio, experience, tools, listening, readings

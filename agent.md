@@ -61,6 +61,17 @@ Things built on my own time. https://www.ugopossenti.com/#/ideas
 
 Raycast, Figma, Claude, Vercel, brOS, Warp, Paper, BatFi, Thaw, Vorssaint, Expensa, Immich, Ivory.
 
+## Pages (one markdown file each)
+
+- [Work](/agent/work.md): the case studies
+- [About](/agent/about.md)
+- [Side projects](/agent/ideas.md)
+- [ESA Satellite Tree Monitoring](/agent/esa.md)
+- [Digital School Register](/agent/register.md)
+- [Treedom B2B Dashboard](/agent/dashboard.md)
+- [Treedom Design System](/agent/design-system.md)
+- [Koffeeg](/agent/config-battle.md), [StreamBuddy](/agent/streambuddy.md), [GardenCare](/agent/gardencare.md), [NextOn and Drivee](/agent/subscriptions.md)
+
 ## For agents
 
 - This page is the same content as the site, as plain markdown: https://www.ugopossenti.com/agent.md

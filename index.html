@@ -95,7 +95,7 @@
   --card-bg: #181816;
   --card-border: #272623;
   --divider: #272623;
-  --nav-bg: rgba(12,12,11,0.85);
+  --nav-bg: rgba(12,12,11,0.92);
   --surface: #1C1B18;
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.55);
 
@@ -125,7 +125,7 @@
     --card-bg: #FFFFFF;
     --card-border: #D8DFDB;
     --divider: #D8DFDB;
-    --nav-bg: rgba(245,247,246,0.66);
+    --nav-bg: rgba(245,247,246,0.86);
     --surface: #FFFFFF;
     --shadow-sm: 0 1px 2px rgba(20,16,10,0.05), 0 6px 20px -10px rgba(20,16,10,0.14);
     --accent: var(--accent-forest);
@@ -145,7 +145,7 @@
   --card-bg: #FFFFFF;
   --card-border: #D8DFDB;
   --divider: #D8DFDB;
-  --nav-bg: rgba(245,247,246,0.66);
+  --nav-bg: rgba(245,247,246,0.86);
   --surface: #FFFFFF;
   --shadow-sm: 0 1px 2px rgba(20,16,10,0.05), 0 6px 20px -10px rgba(20,16,10,0.14);
   --accent: var(--accent-forest);
@@ -163,7 +163,7 @@
   --card-bg: #181816;
   --card-border: #272623;
   --divider: #272623;
-  --nav-bg: rgba(12,12,11,0.85);
+  --nav-bg: rgba(12,12,11,0.92);
   --surface: #1C1B18;
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.55);
   --accent: var(--accent-green);
@@ -450,6 +450,36 @@ body.home-active .nav-links a[aria-current="page"] {
 html.agent-open body { overflow: hidden; }
 /* the nav stays on top and turns into a terminal bar while the agent view is open */
 body.agent-open nav#main-nav { --text: #e6eee9; --text-muted: #8fa39a; --divider: rgba(61,214,140,0.22); --nav-bg: rgba(7,10,8,0.7); --surface: #0c120f; }
+
+/* the underscore of the >_ icon blinks like a terminal cursor */
+@keyframes agentCaret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { .mode-agent .agent-cursor { animation: agentCaret 1.1s steps(1) infinite; } }
+.agent-file { display: inline-flex; align-items: baseline; gap: 0.7rem; white-space: nowrap; }
+.agent-file b { color: #eafff3; font-weight: 600; letter-spacing: 0.04em; }
+.agent-ctx { margin-left: auto; }
+.agent-bar { flex: 0 1 140px; }
+/* a trace of every page the agent fetched, down the right side; each new fetch drops a new diamond */
+.agent-trace { position: fixed; top: 8.2rem; right: max(1.25rem, calc((100vw - 880px) / 2 - 5.6rem)); width: 48px; display: none; flex-direction: column; align-items: center; z-index: 2; pointer-events: none; }
+@media (min-width: 1200px) { .agent-trace { display: flex; } }
+.agent-step { position: relative; width: 44px; height: 44px; margin-top: 26px; pointer-events: auto; opacity: 0.55; transition: opacity 0.4s; }
+.agent-step:first-child { margin-top: 0; }
+.agent-step::before { content: ''; position: absolute; left: 50%; top: -26px; height: 26px; border-left: 2px dotted rgba(61,214,140,0.5); transform-origin: top; }
+.agent-step:first-child::before { display: none; }
+.agent-step svg { display: block; width: 44px; height: 44px; overflow: visible; }
+.agent-step .d1, .agent-step .d2 { fill: none; stroke: #3DD68C; stroke-linecap: round; }
+.agent-step .d1 { stroke-width: 2.2; stroke-dasharray: 0.01 5; }
+.agent-step .d2 { stroke-width: 2.2; stroke-dasharray: 0.01 3.6; opacity: 0; }
+.agent-step.is-last { opacity: 1; }
+.agent-step.is-last .d2 { opacity: 1; }
+.agent-step.is-new { animation: agentStepIn 0.6s ease-out both; }
+.agent-step.is-new::before { animation: agentLine 0.45s ease-out both; }
+@keyframes agentStepIn { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes agentLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.agent-step.is-gone { opacity: 0 !important; transition: opacity 0.3s; }
+.agent-tip { position: absolute; right: calc(100% + 16px); top: 50%; transform: translateY(-50%); width: max-content; max-width: 340px; padding: 0.5rem 0.75rem; border: 1px solid rgba(255,255,255,0.32); border-radius: 3px; background: #0a0d0b; color: #9bb3a6; font-size: 0.74rem; line-height: 1.55; opacity: 0; transform: translateY(-50%) translateX(6px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap; }
+.agent-tip b { color: #eafff3; font-weight: 500; }
+.agent-step:hover .agent-tip { opacity: 1; transform: translateY(-50%); }
+@media (prefers-reduced-motion: reduce) { .agent-step.is-new, .agent-step.is-new::before { animation: none; } }
 @media (max-width: 640px) {
   .agent-chip { right: 1rem; top: 74px; }
   .agent-inner { padding: 8rem 1.1rem 5rem; }
@@ -2154,7 +2184,7 @@ p.body-text:last-child { margin-bottom: 0; }
   transform: translate(-50%, -50%) scale(0.9);
   text-align: center;
   padding: 1.25rem 2rem;
-  background: rgba(12,12,11,0.85);
+  background: rgba(12,12,11,0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(61,186,122,0.3);
@@ -2188,7 +2218,7 @@ p.body-text:last-child { margin-bottom: 0; }
   transform: translate(-50%, -50%) scale(0.9);
   text-align: center;
   padding: 1.25rem 2rem;
-  background: rgba(12,12,11,0.85);
+  background: rgba(12,12,11,0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(217,83,79,0.4);
@@ -2697,7 +2727,7 @@ body.game-active .footer-links a {
     <div class="mode-switch" role="group" aria-label="Theme and view">
       <button class="mode-btn" type="button" data-mode="light" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
       <button class="mode-btn" type="button" data-mode="dark" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
-      <button class="mode-btn mode-agent" type="button" data-mode="agent" aria-label="Agent view: this site as markdown" aria-pressed="false" aria-controls="agent-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg></button>
+      <button class="mode-btn mode-agent" type="button" data-mode="agent" aria-label="Agent view: this site as markdown" aria-pressed="false" aria-controls="agent-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path class="agent-cursor" d="M12 19h8"/></svg></button>
       <span class="mode-tip" aria-hidden="true">Agent</span>
     </div>
   </div>
@@ -2716,11 +2746,13 @@ body.game-active .footer-links a {
 <div id="agent-view" class="agent-view" role="region" aria-label="Agent view: this site as markdown" hidden tabindex="-1">
   <div class="agent-inner">
     <div class="agent-meta">
-      <span>Context</span><span class="agent-bar" aria-hidden="true"><i></i></span><span class="agent-count">0 / 200k</span>
-      <a class="agent-raw" href="/agent.md" target="_blank" rel="noopener">View raw <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <span class="agent-file"><b id="agent-file">AGENT.MD</b> <span id="agent-tok">0 tokens</span></span>
+      <span class="agent-ctx">Context</span><span class="agent-bar" aria-hidden="true"><i></i></span><span class="agent-count">0 / 200k</span>
+      <a class="agent-raw" id="agent-raw" href="/agent.md" target="_blank" rel="noopener">View raw <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
     </div>
     <pre class="agent-pre" id="agent-pre"></pre>
   </div>
+  <aside class="agent-trace" id="agent-trace" aria-hidden="true"></aside>
   <div class="agent-chip" aria-hidden="true">text/html <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> text/markdown</div>
 </div>
 <div id="agent-ring" class="agent-ring" aria-hidden="true" hidden></div>
@@ -5709,7 +5741,22 @@ const READING_LIST = [
   if (!view || !ring || !pre || !agentBtn) return;
   var countEl = view.querySelector('.agent-count'), barEl = view.querySelector('.agent-bar i');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isOpen = false, cache = null, raf = 0, anims = [], closing = 0;
+  var isOpen = false, cache = {}, raf = 0, anims = [], closing = 0;
+  var fileEl = document.getElementById('agent-file'), tokEl = document.getElementById('agent-tok'), rawEl = document.getElementById('agent-raw'), trace = document.getElementById('agent-trace');
+  var ctx = 0, steps = [], via = 'open', token = 0;
+  /* route -> markdown file. The home page is /agent.md; every other page has its own file in /agent/. */
+  var MD = { '/': '/agent.md', '/work': '/agent/work.md', '/about': '/agent/about.md', '/ideas': '/agent/ideas.md', '/esa': '/agent/esa.md', '/register': '/agent/register.md',
+    '/dashboard': '/agent/dashboard.md', '/designsystem': '/agent/design-system.md', '/ideas/config-battle': '/agent/config-battle.md', '/ideas/streambuddy': '/agent/streambuddy.md',
+    '/ideas/gardencare': '/agent/gardencare.md', '/ideas/subscriptions': '/agent/subscriptions.md', '/ideas/pantry': '/agent/pantry.md', '/ideas/bros': '/agent/bros.md',
+    '/ideas/google-takeout-fixer': '/agent/takeout-fixer.md', '/ideas/lexi': '/agent/lexi.md', '/ideas/infostud': '/agent/infostud.md' };
+  var ROUTE = {}; Object.keys(MD).forEach(function (r) { ROUTE[MD[r]] = r; });
+  function routeNow() {
+    var h = location.hash || '#/';
+    if (/#design/.test(h)) return '/work';
+    var m = h.match(/^#(\/[^#]*)/), r = m ? m[1].replace(/\/+$/, '') : '/';
+    return MD[r || '/'] ? (r || '/') : '/';
+  }
+  function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n); }
   var GLYPHS = '{}[]<>:;=/\\|+-*&#%$@~^?!0123456789abcdefABCDEF';
 
   function sync() {
@@ -5721,14 +5768,20 @@ const READING_LIST = [
   }
   function origin() { var r = agentBtn.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   function reach(o) { return Math.hypot(Math.max(o.x, innerWidth - o.x), Math.max(o.y, innerHeight - o.y)) + 4; }
-  function load() {
-    if (cache) return Promise.resolve(cache);
-    return fetch('/agent.md').then(function (r) { if (!r.ok) throw 0; return r.text(); })
-      .catch(function () { return '# Agent view\n\nCould not load the markdown right now. Try https://www.ugopossenti.com/agent.md'; })
-      .then(function (t) { return (cache = t); });
+  function load(path) {
+    if (cache[path]) return Promise.resolve(cache[path]);
+    return fetch(path).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .catch(function () { return '# Agent view\n\nCould not load the markdown right now. Try https://www.ugopossenti.com' + path; })
+      .then(function (t) { return (cache[path] = t); });
   }
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function linkify(t) { return esc(t).replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'); }
+  function linkify(t) {
+    /* [text](/agent/page.md) opens that page's markdown in the agent view; plain urls open in a new tab */
+    var out = esc(t).replace(/\[([^\]]+)\]\((\/agent[^)\s]*\.md)\)/g, function (all, txt, p) {
+      var r = ROUTE[p]; return r ? '<a href="' + (r === '/work' ? '#/#design' : '#' + r) + '" data-route="' + r + '">' + all + '</a>' : all;
+    });
+    return out.replace(/(https?:\/\/[^\s)<]+)(?![^<]*<\/a>)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  }
   function scramble(t, shown) {
     var out = '';
     for (var i = 0; i < t.length; i++) {
@@ -5741,17 +5794,17 @@ const READING_LIST = [
   function finish(els, lines) {
     els.forEach(function (el, i) { el.innerHTML = linkify(lines[i]) || '&nbsp;'; el.classList.add('ok'); });
   }
-  function decode(text, startDelay) {
+  function decode(text, startDelay, before) {
     stopDecode();
     var lines = text.replace(/\s+$/, '').split('\n');
-    var tokens = Math.ceil(text.length / 4);
+    var tokens = Math.ceil(text.length / 4), total = before + tokens;
     pre.innerHTML = '';
     var els = lines.map(function (l) {
       var d = document.createElement('div'); d.className = 'al' + (/^#/.test(l) ? ' h' : '');
       pre.appendChild(d); return d;
     });
-    barEl.style.width = Math.max(2, Math.min(100, tokens / 2000)) + '%';
-    if (calm) { finish(els, lines); countEl.textContent = tokens + ' / 200k'; return; }
+    barEl.style.width = Math.max(2, Math.min(100, total / 2000)) + '%';
+    if (calm) { finish(els, lines); countEl.textContent = fmt(total) + ' / 200k'; tokEl.textContent = tokens + ' tokens'; return; }
     var t0 = performance.now() + startDelay, ended = [];
     function frame(now) {
       var t = now - t0, pending = false;
@@ -5764,10 +5817,33 @@ const READING_LIST = [
         els[i].textContent = p <= 0 ? scramble(lines[i], 0) || ' ' : scramble(lines[i], Math.floor(p * lines[i].length));
       }
       var k = Math.max(0, Math.min(1, t / 1500)); k = 1 - Math.pow(1 - k, 3);
-      countEl.textContent = Math.round(tokens * k) + ' / 200k';
+      countEl.textContent = fmt(before + Math.round(tokens * k)) + ' / 200k'; tokEl.textContent = Math.round(tokens * k) + ' tokens';
       raf = pending ? requestAnimationFrame(frame) : 0;
     }
     raf = requestAnimationFrame(frame);
+  }
+  function addStep(path, tokens, total, how) {
+    if (!trace) return;
+    var n = steps.length + 1, el = document.createElement('div');
+    var why = how === 'menu' ? 'from the site\'s menu, not the page' : how === 'page' ? 'from a link in the page' : 'the first page the agent reads';
+    el.className = 'agent-step is-new';
+    el.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><path class="d1" d="M22 3 41 22 22 41 3 22Z"/><path class="d2" d="M22 13 31 22 22 31 13 22Z"/></svg>' +
+      '<div class="agent-tip"><span>step ' + n + '</span> fetch <b>' + path + '</b><br>\u2192 ' + tokens + ' tokens \u00b7 context ' + fmt(total) + ' / 200k<br>' + why + '</div>';
+    steps.forEach(function (s) { s.classList.remove('is-last'); });
+    el.classList.add('is-last'); trace.appendChild(el); steps.push(el);
+    setTimeout(function () { el.classList.remove('is-new'); }, 700);
+    if (steps.length > 7) { var old = steps.shift(); old.classList.add('is-gone'); setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 320); }
+  }
+  /* fetch a page's markdown: update the header, count it against the context, decode it, and drop a step in the trace */
+  function showRoute(route, how, delay) {
+    var path = MD[route] || MD['/'], my = ++token;
+    return load(path).then(function (t) {
+      if (!isOpen || my !== token) return;
+      var tokens = Math.ceil(t.length / 4), before = ctx; ctx += tokens;
+      fileEl.textContent = path.split('/').pop().toUpperCase(); rawEl.setAttribute('href', path);
+      view.scrollTop = 0;
+      decode(t, delay, before); addStep(path, tokens, ctx, how);
+    });
   }
   function cancelAnims() { anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = []; }
 
@@ -5778,8 +5854,8 @@ const READING_LIST = [
     view.hidden = false; view.scrollTop = 0; view.style.clipPath = ''; sync();
     var o = origin(), R = reach(o);
     cancelAnims();
-    var textReady = load();
-    if (calm) { textReady.then(function (t) { decode(t, 0); }); view.focus({ preventScroll: true }); return; }
+    ctx = 0; steps = []; if (trace) trace.innerHTML = ''; via = 'open';
+    if (calm) { showRoute(routeNow(), 'open', 0); view.focus({ preventScroll: true }); return; }
     ring.hidden = false;
     ring.style.cssText = 'left:' + (o.x - R) + 'px;top:' + (o.y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;';
     var ease = 'cubic-bezier(0.65, 0, 0.35, 1)', dur = 950;
@@ -5787,7 +5863,7 @@ const READING_LIST = [
     var ra = ring.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(1)', opacity: 1, offset: 0.92 }, { transform: 'scale(1)', opacity: 0 }], { duration: dur + 120, easing: ease, fill: 'forwards' });
     anims.push(ra);
     ra.onfinish = function () { if (isOpen) { ring.hidden = true; view.style.clipPath = 'none'; cancelAnims(); } };
-    textReady.then(function (t) { if (isOpen) decode(t, 150); });
+    showRoute(routeNow(), 'open', 150);
     view.focus({ preventScroll: true });
   }
   function close() {
@@ -5820,6 +5896,14 @@ const READING_LIST = [
   agentBtn.addEventListener('pointerenter', warm, { once: true });
   agentBtn.addEventListener('focus', warm, { once: true });
   if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2500);
+  /* while the agent view is open, going to another page (menu or a link in the markdown) fetches that page's markdown */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    if (a.closest('#main-nav, #bottom-nav')) via = 'menu';
+    else if (a.getAttribute('data-route') && view.contains(a)) { via = 'page'; }
+  }, true);
+  window.addEventListener('hashchange', function () { if (isOpen) showRoute(routeNow(), via === 'open' ? 'menu' : via, 80); via = 'menu'; });
   sync();
   window.agentView = { open: open, close: close, isOpen: function () { return isOpen; } };
 })();

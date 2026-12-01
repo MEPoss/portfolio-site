@@ -36,6 +36,15 @@
       ]
     },
     {
+      "source": "/agent/:path*",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
       "source": "/llms.txt",
       "headers": [
         {
